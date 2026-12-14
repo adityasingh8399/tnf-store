@@ -906,3 +906,9 @@ a.add-btn{display:flex;align-items:center;justify-content:center;text-decoration
 .studio-film figcaption b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:18px;letter-spacing:0;color:var(--gold2)}
 @media (max-width:1024px){.studio-film{width:min(100%,400px);margin-top:8px}}
 @media (max-width:640px){.studio-film{width:min(100%,340px)}}
+
+/* QA fixes: bigger tap targets on phones */
+.wa-greet-x{width:32px;height:32px;top:2px;right:2px;display:grid;place-items:center;font-size:20px}
+@media (max-width:640px){
+  .sort{min-height:42px;padding:10px 4px}
+}

@@ -25,9 +25,11 @@
   $$('[data-hours]').forEach(t => t.innerHTML = S.hours.map(([d, h]) => `<tr><td>${d}</td><td>${h}</td></tr>`).join(''));
 
   const ob = $('#offerbar');
-  if (S.offerBar && S.offerBar.length > 1) {
+  const bars = () => (matchMedia('(max-width:640px)').matches && S.offerBarMobile) || S.offerBar;
+  if (ob && S.offerBar && S.offerBar.length > 1) {
     let oi = 0;
-    setInterval(() => { ob.classList.add('fade'); setTimeout(() => { oi = (oi + 1) % S.offerBar.length; ob.innerHTML = S.offerBar[oi]; ob.classList.remove('fade'); }, 350); }, 4500);
+    ob.innerHTML = bars()[0];
+    setInterval(() => { ob.classList.add('fade'); setTimeout(() => { const b = bars(); oi = (oi + 1) % b.length; ob.innerHTML = b[oi]; ob.classList.remove('fade'); }, 350); }, 4500);
   }
   if (S.bundle) { $$('[data-bundle-title]').forEach(e => e.textContent = `Any ${S.bundle.min} fragrances`); $$('[data-bundle-sub]').forEach(e => e.textContent = `${S.bundle.percent}% off, applied in your bag`); }
   else $$('.deal.d1').forEach(e => e.remove());

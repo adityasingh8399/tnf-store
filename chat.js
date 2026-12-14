@@ -29,5 +29,10 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) open(false); });
   document.addEventListener('click', e => { if (!panel.hidden && !w.contains(e.target)) open(false); });
 
-  if (!sessionStorage.getItem('waGreeted')) setTimeout(() => { if (panel.hidden) greet.hidden = false; }, 6000);
+  if (!sessionStorage.getItem('waGreeted')) setTimeout(() => {
+    if (!panel.hidden) return;
+    greet.hidden = false;
+    // don't sit on top of the page: the greeting tucks itself away after 9 s
+    setTimeout(() => { greet.hidden = true; sessionStorage.setItem('waGreeted', 1); }, 9000);
+  }, 6000);
 })();

@@ -1,7 +1,7 @@
 // Muted autoplay videos with a tap-for-sound button; skip autoload on slow / data-saver connections; pause off-screen.
 (() => {
   const c = navigator.connection || {};
-  const slow = !!c.saveData || /2g|3g/.test(c.effectiveType || '');
+  const slow = !!c.saveData || /2g/.test(c.effectiveType || '');  // 2g / slow-2g / data saver only: 3g is common on Indian mobile and plays fine
   const setup = (vid, btn, label, lazy) => {
     const v = document.getElementById(vid), b = document.getElementById(btn);
     if (!v || !b) return;
