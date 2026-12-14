@@ -885,3 +885,15 @@ a.add-btn{display:flex;align-items:center;justify-content:center;text-decoration
   .bag-btn{padding:8px 10px;gap:6px;letter-spacing:.12em}
 }
 @media (max-width:360px){.brand small{display:none}.brand b{font-size:15px}}
+
+/* review badge — light version for the reviews section */
+.gbadge2.light{color:var(--ink);background:#fff;border:1px solid var(--line);box-shadow:0 14px 34px -22px rgba(22,17,14,.35)}
+.gbadge2.light:hover{border-color:var(--gold)}
+.gbadge2.light .g-top b{color:var(--ink)}
+.gbadge2.light .g-stars i{background:rgba(22,17,14,.15)}
+.gbadge2.light .g-sub{color:var(--ink2)}
+.gbadge2.light .g-sub b{color:var(--ink)}
+.gbadge2.light .g-sub u{color:#7d5e27}
+.gbadge2.light .g-avatars img,.gbadge2.light .g-avatars i{border-color:#fff}
+.gbadge2.light .g-logo{box-shadow:0 0 0 1px var(--line)}
+@media (max-width:820px){.reviews .gbadge2.light{width:100%}}
