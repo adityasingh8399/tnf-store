@@ -16,6 +16,7 @@
     w.classList.toggle('closed', !open);
     w.querySelectorAll('[data-wa-status]').forEach(e => e.textContent = open ? 'Online now · replies within minutes' : 'Away · we’ll reply when we open (11:30 AM)');
     btn.querySelector('.wa-label').textContent = open ? 'Chat with us' : 'Message us';
+    btn.setAttribute('aria-label', (open ? 'Chat with us' : 'Message us') + ' on WhatsApp');
   }
   paintStatus(); setInterval(paintStatus, 60000);
 

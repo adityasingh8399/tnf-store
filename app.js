@@ -32,11 +32,46 @@
   if (S.bundle) { $$('[data-bundle-title]').forEach(e => e.textContent = `Any ${S.bundle.min} fragrances`); $$('[data-bundle-sub]').forEach(e => e.textContent = `${S.bundle.percent}% off, applied in your bag`); }
   else $$('.deal.d1').forEach(e => e.remove());
   const isSimple = p => p.options.length === 1 && !p.choices && !p.sizes;
+  const PDP = document.body.dataset.product || null;
+  const purl = id => `p/${id}/`;
+  const sm = src => src.replace(/^img\//, 'img/sm/');
+  const srcset = src => `${sm(src)} 480w, ${src} 900w`;
+  const cardHtml = (p, i) => `
+      <article class="card" data-href="${purl(p.id)}" style="animation-delay:${Math.min(i, 8) * 40}ms">
+        <a class="card-img" href="${purl(p.id)}">
+          ${p.badge ? `<span class="badge">${esc(p.badge)}</span>` : ''}
+          <img src="${sm(p.img)}" srcset="${srcset(p.img)}" sizes="(max-width:820px) 50vw, 25vw" alt="${esc(p.name)}" loading="lazy" decoding="async">
+          ${p.img2 ? `<img src="${sm(p.img2)}" alt="" loading="lazy" decoding="async">` : ''}
+        </a>
+        <div class="card-meta">
+          <div class="card-brand">${p.brand}</div>
+          <h3><a href="${purl(p.id)}">${esc(p.name)}</a></h3>
+          <div class="card-sub">${esc(p.sub)}</div>
+          <div class="card-price">${p.options.length > 1 ? '<small>from </small>' : ''}${inr(minPrice(p))}${p.options[0].mrp ? `<s>${inr(p.options[0].mrp)}</s>` : ''}</div>
+          <div class="add-row">${isSimple(p) ? `<button class="add-btn" data-qadd="${p.id}">Add to bag</button>` : `<a class="add-btn" href="${purl(p.id)}">Choose options</a>`}</div>
+        </div>
+      </article>`;
+
+  // Delivery estimate from pincode: dispatch (shop closed Monday) + courier transit (no Sunday delivery)
+  const ZONES = [
+    [/^21[12]/, 'Prayagraj', 1, 2], [/^2[0-8]/, 'Uttar Pradesh & Uttarakhand', 2, 4],
+    [/^1/, 'Delhi NCR & North India', 3, 5], [/^[34]/, 'West & Central India', 4, 6],
+    [/^[56]/, 'South India', 5, 7], [/^[789]/, 'East & North-East India', 5, 8]];
+  const addDays = (d, n, skip) => { const x = new Date(d); while (n > 0) { x.setDate(x.getDate() + 1); if (!skip.includes(x.getDay())) n--; } return x; };
+  const fmtD = d => d.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
+  function deliveryEstimate(pin, bespoke) {
+    const z = ZONES.find(([re]) => re.test(pin)); if (!z) return null;
+    let start = new Date(); if (start.getHours() >= 16) start.setDate(start.getDate() + 1);
+    const ship = addDays(start, bespoke ? 4 : 1, [1]);
+    return { region: z[1], from: fmtD(addDays(ship, z[2], [0])), to: fmtD(addDays(ship, z[3], [0])) };
+  }
   const inBundle = p => S.bundle && p.cats.some(c => S.bundle.cats.includes(c));
 
   /* ---------- shop grid ---------- */
   let filter = 'all', showAll = false;
   const grid = $('#grid');
+  if (grid) {
+  const cat = new URLSearchParams(location.search).get('cat');
   function renderGrid() {
     const mixed = (() => { const V = P.filter(p => !p.hidden), z = V.filter(p => p.brand === 'Zayrah'), t = V.filter(p => p.brand !== 'Zayrah'), o = []; for (let i = 0; i < Math.max(z.length, t.length); i++) { if (z[i]) o.push(z[i]); if (t[i]) o.push(t[i]); } return o; })();
     let list = filter === 'all' ? mixed : filter === 'budget' ? P.filter(p => !p.hidden && minPrice(p) <= 1500) : P.filter(p => !p.hidden && p.cats.includes(filter));
@@ -46,22 +81,7 @@
     if (q) list = P.filter(p => !p.hidden && [p.name, p.sub, p.brand, p.cats.join(' '), p.desc, p.choices ? p.choices.list.join(' ') : ''].join(' ').toLowerCase().includes(q));
     const more = $('#more'), total = list.length;
     if (!q && filter === 'all' && !showAll && total > 8) { list = list.slice(0, 8); more.hidden = false; more.textContent = `View all ${total} pieces`; } else more.hidden = true;
-    grid.innerHTML = list.map((p, i) => `
-      <article class="card" data-quick="${p.id}" style="animation-delay:${Math.min(i, 8) * 40}ms" tabindex="0" aria-label="${esc(p.name)}">
-        <div class="card-img">
-          ${p.badge ? `<span class="badge">${esc(p.badge)}</span>` : ''}
-          <img src="${p.img}" alt="${esc(p.name)}" loading="lazy">
-          ${p.img2 ? `<img src="${p.img2}" alt="" loading="lazy">` : ''}
-          <button class="quick" data-quick="${p.id}">Choose options</button>
-        </div>
-        <div class="card-meta">
-          <div class="card-brand">${p.brand}</div>
-          <h3>${esc(p.name)}</h3>
-          <div class="card-sub">${esc(p.sub)}</div>
-          <div class="card-price">${p.options.length > 1 ? '<small>from </small>' : ''}${inr(minPrice(p))}${p.options[0].mrp ? `<s>${inr(p.options[0].mrp)}</s>` : ''}</div>
-          <div class="add-row"><button class="add-btn" ${isSimple(p) ? `data-qadd="${p.id}"` : `data-quick="${p.id}"`}>${isSimple(p) ? 'Add to bag' : 'Choose options'}</button></div>
-        </div>
-      </article>`).join('');
+    grid.innerHTML = list.map(cardHtml).join('');
   }
   function setFilter(f) {
     filter = f; showAll = false;
@@ -76,7 +96,8 @@
   });
   $('#more').addEventListener('click', () => { showAll = true; renderGrid(); });
   $$('[data-filter]').forEach(a => a.addEventListener('click', () => setFilter(a.dataset.filter)));
-  renderGrid();
+  if (cat && $(`.chip[data-chip="${cat}"]`)) setFilter(cat); else renderGrid();
+  }
 
   /* ---------- panels ---------- */
   const overlay = $('#overlay');
@@ -101,17 +122,15 @@
     const qa = e.target.closest('[data-qadd]');
     if (qa) { e.preventDefault(); e.stopPropagation(); addLine({ id: qa.dataset.qadd, opt: 0, choice: '', size: '', qty: 1 }); toast(byId(qa.dataset.qadd).name + ' added to bag'); return; }
     const q = e.target.closest('[data-quick]');
-    if (q) { e.preventDefault(); showProduct(q.dataset.quick); }
+    if (q) { e.preventDefault(); location.href = purl(q.dataset.quick); }
     if (e.target.closest('[data-open-cart]')) showCart();
   });
-  grid.addEventListener('keydown', e => {
-    const c = e.target.closest('.card');
-    if (c && e.key === 'Enter') showProduct(c.dataset.quick);
-  });
+
 
   /* ---------- product sheet ---------- */
-  const sheet = $('#product');
-  let sel = null;
+  const sheet = $('#pdp') || $('#product');
+  const inline = !!$('#pdp');
+  let sel = null, pinMsg = '';
   function showProduct(id) {
     const p = byId(id); if (!p) return;
     sel = { id, opt: 0, choice: p.choices ? null : undefined, size: p.sizes ? null : undefined, qty: 1, img: p.img, pairs: {} };
@@ -121,16 +140,17 @@
   function drawProduct() {
     const p = byId(sel.id), o = p.options[sel.opt];
     const imgs = [p.img, p.img2].filter(Boolean);
+    const H = inline ? 'h1' : 'h2';
     sheet.innerHTML = `
-      <button class="x" data-close aria-label="Close">×</button>
+      ${inline ? '' : '<button class="x" data-close aria-label="Close">×</button>'}
       <div class="pd">
         <div class="pd-media">
-          <img src="${sel.img}" alt="${esc(p.name)}">
+          <img src="${sel.img}" srcset="${srcset(sel.img)}" sizes="(max-width:820px) 100vw, 50vw" alt="${esc(p.name)}" fetchpriority="high">
           ${imgs.length > 1 ? `<div class="thumbs">${imgs.map(s => `<button data-img="${s}" class="${s === sel.img ? 'on' : ''}" aria-label="Show photo"><img src="${s}" alt=""></button>`).join('')}</div>` : ''}
         </div>
         <div class="pd-info">
           <div class="card-brand">${p.brand === 'Zayrah' ? 'Zayrah Fragrances' : 'Threads N Fragrances'}</div>
-          <h2>${esc(p.name)}</h2>
+          <${H}>${esc(p.name)}</${H}>
           <div class="card-sub">${esc(p.sub)}</div>
           <div class="pd-price">${inr(o.price)}${o.mrp ? ` <s style="font-size:16px;color:var(--ink2);font-weight:500">${inr(o.mrp)}</s>` : ''}</div>
           ${inBundle(p) ? `<div class="offer-line">${esc(S.bundle.label)} — add one more fragrance and it's applied automatically.</div>` : ''}
@@ -145,10 +165,38 @@
             <button class="btn btn-dark" data-add>Add to bag · ${inr(o.price * sel.qty)}</button>
           </div>
           ${pairHtml(p)}
-          <p class="pd-note">Prepaid order — pay by UPI, card or net banking at checkout. Ships in ${S.dispatchDays}.</p>
+          <div class="ship-check">
+            <label for="shipPin">Check delivery date</label>
+            <div class="ship-row"><input id="shipPin" inputmode="numeric" maxlength="6" placeholder="Enter pincode" value="${esc(sel.pin || '')}" autocomplete="postal-code"><button type="button" data-shipcheck>Check</button></div>
+            <p class="ship-msg" aria-live="polite">${pinMsg || `Dispatched in ${S.dispatchDays} · Free delivery above ${inr(S.freeShippingAbove)}`}</p>
+          </div>
+          <p class="pd-note">Prepaid order — pay by UPI, card or net banking at checkout.</p>
           <p class="ask">Questions about this? <a href="${waLink(`Hi, I have a question about ${p.name}.`)}" target="_blank" rel="noopener">Ask us on WhatsApp</a> — we reply within the day.</p>
+          ${inline ? detailsHtml(p) + shareHtml(p) : `<a class="pd-full" href="${purl(p.id)}">View full details →</a>`}
         </div>
       </div>`;
+  }
+  function detailsHtml(p) {
+    const has = c => p.cats.includes(c), rows = [];
+    if (has('abayas')) {
+      rows.push(['Size guide', `<p>Abaya sizes are the length from shoulder to ankle. As a general guide:</p>
+        <table class="size-table"><tr><th>Length</th><th>Your height</th></tr><tr><td>52"</td><td>4'11" – 5'1"</td></tr><tr><td>54"</td><td>5'1" – 5'3"</td></tr><tr><td>56"</td><td>5'3" – 5'5"</td></tr><tr><td>58"</td><td>5'5" – 5'8"</td></tr></table>
+        <p>Between sizes, or wearing heels? <a href="${waLink(`Hi, please help me choose the length for the ${p.name}. My height is: `)}" target="_blank" rel="noopener">Send us your height on WhatsApp</a>.</p>`]);
+      rows.push(['Fabric & fit', `<p>${esc(p.sub)}. ${esc(p.desc)}</p><p>Want a closer look at the fabric? Ask us for a video on WhatsApp.</p>`]);
+    }
+    if (has('hijabs')) rows.push(['Shades & fabric', `<p>${esc(p.desc)}</p><p>Tell us your preferred shades on WhatsApp after you pay and we’ll pack those.</p>`]);
+    if (has('perfumes')) rows.push(['About this perfume', `<p>${esc(p.desc)}</p><p><b>Type:</b> Eau de parfum spray · blended at our Kareli studio with IFRA-certified oils.</p><p><b>How to wear:</b> spray on pulse points and clothes. For longer wear, put an attar on first and spray over it.</p><p class="quote">“Their perfumes easily stay for 6–8 hours on skin and 12+ hours on clothes.” — Haider, customer</p>`]);
+    if (has('attars') && !has('perfumes')) rows.push(['About this attar', `<p>${esc(p.desc)}</p><p><b>Type:</b> pure perfume oil, alcohol-free.</p><p><b>How to wear:</b> one small dab on each wrist, behind the ears and on the collar. Layer under a Zayrah perfume to make it last longer.</p>`]);
+    if (has('bakhoor')) rows.push(['How to use', `<p>${esc(p.desc)}</p><p>Place a piece of bakhoor on a heated coal in the burner and let the smoke drift through the room and over your clothes. Never leave a lit burner unattended.</p>`]);
+    rows.push(['Delivery & exchange', `<p>Packed by hand and dispatched in ${S.dispatchDays}. Delivered across India with tracking on WhatsApp. Free delivery above ${inr(S.freeShippingAbove)}.</p><p>${has('abayas') || has('hijabs') ? `Unused items with tags can be exchanged within ${S.exchangeDays} days. ` : 'Fragrances can’t be returned once opened. '}Damaged or wrong items are always replaced. <a href="#policy-refund">Full policy</a></p>`]);
+    return `<div class="pd-details">${rows.map(([t, b], i) => `<details ${i === 0 ? 'open' : ''}><summary>${t}</summary><div>${b}</div></details>`).join('')}</div>`;
+  }
+  function shareHtml(p) {
+    const url = location.href.split('#')[0];
+    return `<div class="share"><span>Share</span>
+      <a href="https://wa.me/?text=${encodeURIComponent(p.name + ' — ' + url)}" target="_blank" rel="noopener">WhatsApp</a>
+      <button type="button" data-copy="${esc(url)}">Copy link</button>
+      ${navigator.share ? '<button type="button" data-share>More…</button>' : ''}</div>`;
   }
   function perksFor(p) {
     const k = [];
@@ -165,6 +213,15 @@
     if (!list.length) return '';
     return `<div class="pair"><span>Pair it with</span>${list.map(x => `<label><input type="checkbox" data-pair="${x.id}" ${sel.pairs[x.id] !== undefined ? 'checked' : ''}><img src="${x.img}" alt=""><span>${esc(x.name)}<small>${esc(x.options[0].label)}${x.choices ? ' · ' + `<select data-pchoice="${x.id}" onclick="event.stopPropagation()">${x.choices.list.map(c => `<option ${sel.pairs[x.id] === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select>` : ''}</small></span><b>${inr(x.options[0].price)}</b></label>`).join('')}</div>`;
   }
+  function checkShip() {
+    const inp = $('#shipPin', sheet), v = (inp.value || '').replace(/[^0-9]/g, '');
+    sel.pin = v;
+    if (!/^[1-9][0-9]{5}$/.test(v)) { pinMsg = 'Please enter a valid 6-digit pincode.'; return drawProduct(); }
+    const est = deliveryEstimate(v, sel.id === 'bespoke');
+    pinMsg = est ? `<b>Get it by ${est.from} – ${est.to}</b> · ${est.region}${v.startsWith('211') ? ' · or collect from our Kareli studio' : ''}` : 'We deliver here — our team will confirm the date on WhatsApp.';
+    drawProduct();
+  }
+  sheet.addEventListener('keydown', e => { if (e.target.id === 'shipPin' && e.key === 'Enter') { e.preventDefault(); checkShip(); } });
   sheet.addEventListener('change', e => {
     const t = e.target;
     if (t.dataset.pair) { const x = byId(t.dataset.pair); if (t.checked) sel.pairs[x.id] = x.choices ? $(`[data-pchoice="${x.id}"]`, sheet).value : ''; else delete sel.pairs[x.id]; }
@@ -178,6 +235,9 @@
     else if (b.dataset.size) sel.size = b.dataset.size;
     else if (b.dataset.q) sel.qty = Math.max(1, Math.min(10, sel.qty + +b.dataset.q));
     else if (b.hasAttribute('data-add')) return addToCart();
+    else if (b.hasAttribute('data-shipcheck')) return checkShip();
+    else if (b.dataset.copy) { navigator.clipboard && navigator.clipboard.writeText(b.dataset.copy); return toast('Link copied'); }
+    else if (b.hasAttribute('data-share')) { navigator.share({ title: byId(sel.id).name, url: location.href.split('#')[0] }).catch(() => {}); return; }
     else return;
     drawProduct();
   });
@@ -197,6 +257,17 @@
     const hit = cart.find(x => x.key === key);
     if (hit) hit.qty = Math.min(10, hit.qty + l.qty); else cart.push({ key, ...l });
     if (!quiet) { saveCart(); const bb = $('.bag-btn'); bb.classList.remove('bump'); void bb.offsetWidth; bb.classList.add('bump'); }
+  }
+
+  if (PDP && byId(PDP)) {
+    const p = byId(PDP);
+    sel = { id: PDP, opt: 0, choice: p.choices ? null : undefined, size: p.sizes ? null : undefined, qty: 1, img: p.img, pairs: {} };
+    drawProduct();
+    const rel = $('#related');
+    if (rel) {
+      const pool = [...(p.pair || []).map(byId), ...P.filter(x => x.id !== p.id && !x.hidden && x.cats.some(c => p.cats.includes(c)))].filter((x, i, a) => x && !x.hidden && x.id !== p.id && a.indexOf(x) === i).slice(0, 4);
+      rel.innerHTML = pool.map(cardHtml).join('');
+    }
   }
 
   /* ---------- cart ---------- */

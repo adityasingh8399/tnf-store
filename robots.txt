@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://adityasingh8399.github.io/tnf-store/sitemap.xml
