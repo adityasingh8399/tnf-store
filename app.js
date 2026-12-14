@@ -34,12 +34,14 @@
   const inBundle = p => S.bundle && p.cats.some(c => S.bundle.cats.includes(c));
 
   /* ---------- shop grid ---------- */
-  let filter = 'all';
+  let filter = 'all', showAll = false;
   const grid = $('#grid');
   function renderGrid() {
     let list = filter === 'all' ? P.slice() : filter === 'budget' ? P.filter(p => minPrice(p) <= 1500) : P.filter(p => p.cats.includes(filter));
     const so = $('#sort').value;
     if (so) list.sort((a, b) => so === 'low' ? minPrice(a) - minPrice(b) : minPrice(b) - minPrice(a));
+    const more = $('#more'), total = list.length;
+    if (filter === 'all' && !showAll && total > 8) { list = list.slice(0, 8); more.hidden = false; more.textContent = `View all ${total} pieces`; } else more.hidden = true;
     grid.innerHTML = list.map((p, i) => `
       <article class="card" data-quick="${p.id}" style="animation-delay:${Math.min(i, 8) * 40}ms" tabindex="0" aria-label="${esc(p.name)}">
         <div class="card-img">
@@ -58,12 +60,13 @@
       </article>`).join('');
   }
   function setFilter(f) {
-    filter = f;
+    filter = f; showAll = false;
     $$('.chip').forEach(c => c.classList.toggle('is-on', c.dataset.chip === f));
     renderGrid();
   }
   $$('.chip').forEach(c => c.addEventListener('click', () => setFilter(c.dataset.chip)));
   $('#sort').addEventListener('change', renderGrid);
+  $('#more').addEventListener('click', () => { showAll = true; renderGrid(); });
   $$('[data-filter]').forEach(a => a.addEventListener('click', () => setFilter(a.dataset.filter)));
   renderGrid();
 

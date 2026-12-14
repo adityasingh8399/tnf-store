@@ -10,6 +10,7 @@
 <meta property="og:image" content="img/studio.webp">
 <meta name="theme-color" content="#16100d">
 <link rel="icon" href="img/logo.webp">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -40,35 +41,50 @@
 </header>
 
 <main>
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-copy">
-      <p class="eyebrow">Kareli · Prayagraj</p>
-      <h1>The scent of oud,<br><em>the grace of Dubai.</em></h1>
-      <p class="lede">Zayrah perfumes and pure attars, blended at our counter, with Dubai abayas from the rails next to them. Now sent across India.</p>
-      <div class="cta-row">
-        <a href="#shop" class="btn btn-gold" data-filter="perfumes">Discover fragrance</a>
-        <a href="#shop" class="btn btn-ghost" data-filter="abayas">Shop abayas</a>
+  <!-- 3D STORY -->
+  <section class="story" id="story" aria-label="Zayrah signature bottle">
+    <div class="story-stage">
+      <div class="story-bg" aria-hidden="true"></div>
+      <canvas id="gl" aria-hidden="true"></canvas>
+      <img class="story-fallback" src="img/signature-50.webp" alt="Zayrah signature perfume bottle">
+
+      <div class="beat b0 on">
+        <p class="eyebrow">Kareli · Prayagraj</p>
+        <h1><span>The scent of oud,</span> <em>the grace of Dubai.</em></h1>
+        <p class="lede">Zayrah perfumes and pure attars blended at our counter, with Dubai abayas from the rails beside them. Now sent across India.</p>
+        <div class="cta-row">
+          <a href="#shop" class="btn btn-gold" data-filter="perfumes">Discover fragrance</a>
+          <a href="#shop" class="btn btn-ghost" data-filter="abayas">Shop abayas</a>
+        </div>
+        <a class="rating" href="#" data-reviews target="_blank" rel="noopener"><span class="stars">★★★★★</span>4.8 on Google · 90 reviews</a>
       </div>
-      <a class="rating" href="#" data-reviews target="_blank" rel="noopener"><span class="stars">★★★★★</span>4.8 on Google · 90 reviews</a>
-    </div>
-    <div class="hero-art">
-      <img class="hero-main" src="img/studio.webp" alt="Zayrah fragrance studio shelves lit in gold" fetchpriority="high">
-      <figure class="hero-inset">
-        <video src="img/attar-pour.mp4" poster="img/attar-pour.webp" muted loop playsinline autoplay aria-label="Attar being poured"></video>
-        <figcaption>Poured by hand, in the studio</figcaption>
-      </figure>
+
+      <div class="beat b1">
+        <p class="kicker">The signature flacon</p>
+        <h2>Blended by hand, <em>sealed in glass.</em></h2>
+        <p>Every Zayrah perfume is mixed at our counter in Kareli with IFRA-certified oils, then finished with the black sphere cap you'll see on our shelves.</p>
+        <dl class="mini-facts"><div><dt>500+</dt><dd>inspired fragrances</dd></div><div><dt>IFRA</dt><dd>certified oils</dd></div><div><dt>NEESH</dt><dd>official partner</dd></div></dl>
+        <a href="#shop" class="btn btn-gold" data-filter="perfumes">Shop perfumes</a>
+      </div>
+
+      <div class="beat b2">
+        <p class="kicker">New to Zayrah?</p>
+        <h2>Six scents. <em>Eight ml each.</em></h2>
+        <p>The Discovery Set lets you wear each perfume for a week before you choose a full bottle.</p>
+        <button class="btn btn-gold" data-quick="discovery-set">See the Discovery Set</button>
+      </div>
+
+      <div class="story-ui" aria-hidden="true">
+        <span class="scroll-hint">Scroll</span>
+        <div class="story-steps"><i class="on"></i><i></i><i></i></div>
+      </div>
     </div>
   </section>
-
-  <div class="marks" aria-label="Highlights">
-    <span>500+ inspired fragrances</span><span>IFRA-certified oils</span><span>Official NEESH partner</span><span>Dubai-imported abayas</span>
-  </div>
 
   <!-- HOUSES -->
   <section class="houses">
     <a href="#shop" class="house" data-filter="perfumes">
-      <img src="img/signature-50.webp" alt="Zayrah perfume bottle on black marble" loading="lazy">
+      <img src="img/studio.webp" alt="Zayrah fragrance studio shelves lit in gold" loading="lazy">
       <div><small>The house of</small><h2>Zayrah</h2><span>Perfumes · Attars · Bakhoor</span><u>Explore the collection</u></div>
     </a>
     <a href="#shop" class="house" data-filter="abayas">
@@ -121,24 +137,7 @@
       </div>
     </div>
     <div class="grid" id="grid"></div>
-  </section>
-
-  <!-- DISCOVERY -->
-  <section class="discover">
-    <div class="discover-img">
-      <img src="img/discovery-open.webp" alt="Zayrah discovery set with six 8 ml sprays" loading="lazy">
-    </div>
-    <div class="discover-copy">
-      <p class="kicker">Never smelled Zayrah?</p>
-      <h2>Start with six, <em>keep the one</em> people ask about.</h2>
-      <p>The Discovery Set holds six Zayrah perfumes in 8 ml sprays — enough to wear each one for a week. It is the safest first order when you can't test in the shop.</p>
-      <ul class="ticks">
-        <li>6 × 8 ml sprays in a black gift box</li>
-        <li>Travel-size, fits in a handbag</li>
-        <li>Makes an easy gift</li>
-      </ul>
-      <button class="btn btn-gold" data-quick="discovery-set">See the Discovery Set</button>
-    </div>
+    <div class="more-wrap"><button class="btn btn-line" id="more" hidden>View all pieces</button></div>
   </section>
 
   <!-- STUDIO -->
@@ -280,5 +279,8 @@
 <script src="config.js"></script>
 <script src="products.js"></script>
 <script src="app.js"></script>
+<script src="motion.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"}}</script>
+<script type="module" src="scene.js"></script>
 </body>
 </html>
