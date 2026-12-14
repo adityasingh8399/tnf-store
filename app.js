@@ -38,8 +38,8 @@
   let filter = 'all', showAll = false;
   const grid = $('#grid');
   function renderGrid() {
-    const mixed = (() => { const z = P.filter(p => p.brand === 'Zayrah'), t = P.filter(p => p.brand !== 'Zayrah'), o = []; for (let i = 0; i < Math.max(z.length, t.length); i++) { if (z[i]) o.push(z[i]); if (t[i]) o.push(t[i]); } return o; })();
-    let list = filter === 'all' ? mixed : filter === 'budget' ? P.filter(p => minPrice(p) <= 1500) : P.filter(p => p.cats.includes(filter));
+    const mixed = (() => { const V = P.filter(p => !p.hidden), z = V.filter(p => p.brand === 'Zayrah'), t = V.filter(p => p.brand !== 'Zayrah'), o = []; for (let i = 0; i < Math.max(z.length, t.length); i++) { if (z[i]) o.push(z[i]); if (t[i]) o.push(t[i]); } return o; })();
+    let list = filter === 'all' ? mixed : filter === 'budget' ? P.filter(p => !p.hidden && minPrice(p) <= 1500) : P.filter(p => !p.hidden && p.cats.includes(filter));
     const so = $('#sort').value;
     if (so) list.sort((a, b) => so === 'low' ? minPrice(a) - minPrice(b) : minPrice(b) - minPrice(a));
     const more = $('#more'), total = list.length;
@@ -224,7 +224,7 @@
     const t = totals();
     const left = S.freeShippingAbove - (t.sub - t.disc);
     const inCart = new Set(cart.map(l => l.id));
-    const ups = P.filter(p => !inCart.has(p.id) && isSimple(p)).sort((a, b) => Math.abs(minPrice(a) - Math.max(left, 500)) - Math.abs(minPrice(b) - Math.max(left, 500))).slice(0, 4);
+    const ups = P.filter(p => !p.hidden && !inCart.has(p.id) && isSimple(p)).sort((a, b) => Math.abs(minPrice(a) - Math.max(left, 500)) - Math.abs(minPrice(b) - Math.max(left, 500))).slice(0, 4);
     const bundleMsg = !S.bundle ? '' : t.disc ? `<div class="offer-line">${esc(S.bundle.label)} applied — you save ${inr(t.disc)}</div>` : t.bUnits ? `<div class="offer-line">Add ${S.bundle.min - t.bUnits} more fragrance to get ${S.bundle.percent}% off</div>` : '';
     $('#cartItems').innerHTML = cart.length ? cart.map((l, i) => lineHtml(l, i, true)).join('') + (ups.length ? `<div class="upsell"><span>Often added</span><div class="upsell-row">${ups.map(p => `<button data-qadd="${p.id}"><img src="${p.img}" alt=""><b>${esc(p.name)}</b>${inr(minPrice(p))} · <u>Add</u></button>`).join('')}</div></div>` : '')
       : `<div class="empty"><h4>Your bag awaits</h4><p>Start with the Discovery Set if you're new to Zayrah.</p><button class="btn btn-dark" data-quick="discovery-set" style="margin-top:18px">See the Discovery Set</button></div>`;
@@ -249,6 +249,8 @@
     else return;
     saveCart(); drawCart();
   });
+
+  window.TNF = { addLine, saveCart, showCart, inr, waLink };
 
   /* ---------- checkout ---------- */
   const STATES = ['Andaman & Nicobar', 'Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chandigarh', 'Chhattisgarh', 'Dadra & Nagar Haveli and Daman & Diu', 'Delhi', 'Goa', 'Gujarat', 'Haryana', 'Himachal Pradesh', 'Jammu & Kashmir', 'Jharkhand', 'Karnataka', 'Kerala', 'Ladakh', 'Lakshadweep', 'Madhya Pradesh', 'Maharashtra', 'Manipur', 'Meghalaya', 'Mizoram', 'Nagaland', 'Odisha', 'Puducherry', 'Punjab', 'Rajasthan', 'Sikkim', 'Tamil Nadu', 'Telangana', 'Tripura', 'Uttar Pradesh', 'Uttarakhand', 'West Bengal'];

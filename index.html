@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=202612141258">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Store","name":"Threads N Fragrances & Zayrah Fragrances","image":"img/storefront.webp","telephone":"+917420089439","address":{"@type":"PostalAddress","streetAddress":"Shop No. 3, Lower Ground, Khyber Apartments, near Softy Corner Cafe, GTB Nagar, Kareli","addressLocality":"Prayagraj","addressRegion":"Uttar Pradesh","postalCode":"211016","addressCountry":"IN"},"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.8","reviewCount":"90"},"paymentAccepted":"UPI, Credit Card, Debit Card, Net Banking"}
 </script>
@@ -29,6 +29,7 @@
     <a href="#shop" data-filter="abayas">Abayas</a>
     <a href="#shop" data-filter="hijabs">Hijabs</a>
     <a href="#shop" data-filter="gifts">Gifts</a>
+    <a href="#bespoke">Bespoke</a>
   </nav>
   <a href="#top" class="brand" aria-label="Threads N Fragrances home">
     <b>Threads <i>N</i> Fragrances</b><small>Maison Zayrah · Prayagraj</small>
@@ -155,6 +156,41 @@
   </section>
 
 
+  <!-- BESPOKE -->
+  <section class="bespoke" id="bespoke">
+    <div class="bespoke-copy">
+      <p class="kicker">Bespoke · made for you</p>
+      <h2>Your own perfume, <em>blended by our perfumer.</em></h2>
+      <p>Tell us the notes you love. Our perfumer blends your perfume or attar by hand at the Kareli counter, prints your name on the label and ships it to you.</p>
+      <ol class="bespoke-steps">
+        <li><b>1</b>Build your blend and pay online</li>
+        <li><b>2</b>Our perfumer confirms the recipe with you on WhatsApp</li>
+        <li><b>3</b>Blended, labelled and shipped in 3–5 working days</li>
+      </ol>
+      <a class="btn btn-ghost" data-wa-session target="_blank" rel="noopener">Book a live blending session</a>
+      <img src="img/perfumer-test.webp" alt="Perfumer testing a custom blend" class="bespoke-img" loading="lazy">
+    </div>
+    <form class="builder" id="builder" novalidate>
+      <fieldset><legend><b>1</b>Choose a format</legend>
+        <div class="seg" data-g="type"><button type="button" class="on" data-v="Perfume">Perfume spray<small>Eau de parfum</small></button><button type="button" data-v="Attar">Pure attar<small>Alcohol-free oil</small></button></div></fieldset>
+      <fieldset><legend><b>2</b>Size</legend><div class="seg" data-g="size"></div></fieldset>
+      <fieldset><legend><b>3</b>Pick up to 3 notes <span class="cnt" id="noteCount">0 / 3</span></legend>
+        <div class="notes" id="notes"></div></fieldset>
+      <fieldset><legend><b>4</b>Strength</legend>
+        <div class="seg" data-g="strength"><button type="button" data-v="Soft">Soft</button><button type="button" class="on" data-v="Balanced">Balanced</button><button type="button" data-v="Intense">Intense</button></div></fieldset>
+      <fieldset><legend><b>5</b>Name on the label <span class="opt">optional</span></legend>
+        <input id="labelName" maxlength="18" placeholder="e.g. AYESHA" autocomplete="off"></fieldset>
+      <fieldset><legend><b>6</b>Anything else? <span class="opt">optional</span></legend>
+        <input id="blendNote" maxlength="80" placeholder="e.g. for my wedding, not too sweet" autocomplete="off"></fieldset>
+      <div class="builder-sum">
+        <div><small>Your blend</small><p id="blendSummary">Perfume 50 ml · Balanced</p></div>
+        <strong id="blendPrice">₹1,999</strong>
+      </div>
+      <button type="submit" class="btn btn-dark builder-add">Add bespoke blend to bag</button>
+      <p class="builder-note">Paid online like any order. Our perfumer messages you before blending — if you change your mind before that, you get a full refund.</p>
+    </form>
+  </section>
+
   <!-- ATTAR GUIDE -->
   <section class="guide">
     <div class="sec-head"><div><p class="kicker">New to attars?</p><h2>Three drops, <em>all day long</em></h2></div>
@@ -224,6 +260,7 @@
     <details><summary>How long does delivery take?</summary><p>We dispatch within <span data-dispatch></span>. Most cities receive orders in <span data-delivery></span>. You get tracking on WhatsApp.</p></details>
     <details><summary>Which abaya size should I choose?</summary><p>Abaya sizes are the length from shoulder to hem. Measure from your shoulder to your ankle in inches and pick the nearest size. Not sure? Message us on WhatsApp before paying.</p></details>
     <details><summary>Can I return or exchange?</summary><p>Unused abayas and hijabs with tags can be exchanged within <span data-exchange></span> days of delivery. Perfumes and attars can't be returned once opened, but damaged or wrong items are always replaced. See the <a href="#policy-refund">exchange &amp; refund policy</a>.</p></details>
+    <details><summary>Can you make a perfume or attar just for me?</summary><p>Yes. Use the <a href="#bespoke">bespoke builder</a> to choose a perfume or attar, the size, up to three notes and the strength, and add a name for the label. After you pay, our perfumer confirms the recipe with you on WhatsApp, then blends and ships it in 3–5 working days. You can also book a live blending session at the studio.</p></details>
     <details><summary>Do you do bulk or corporate gifting?</summary><p>Yes — attar boxes, discovery sets and hampers for weddings, Eid and companies. <a data-wa target="_blank" rel="noopener">Message us on WhatsApp</a> with the quantity.</p></details>
   </section>
 </main>
@@ -278,10 +315,11 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="config.js"></script>
-<script src="products.js"></script>
-<script src="app.js"></script>
-<script src="motion.js"></script>
-<script src="hero.js"></script>
+<script src="config.js?v=202612141258"></script>
+<script src="products.js?v=202612141258"></script>
+<script src="app.js?v=202612141258"></script>
+<script src="motion.js?v=202612141258"></script>
+<script src="builder.js?v=202612141258"></script>
+<script src="hero.js?v=202612141258"></script>
 </body>
 </html>

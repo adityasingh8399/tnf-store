@@ -60,6 +60,12 @@ window.PRODUCTS = [
     desc: 'Hand-glazed emerald and gold burner with Arabic calligraphy, packed with a box of bakhoor to start.',
     options: [{ label: 'Burner + bakhoor', price: 1899 }] },
 
+  { id: 'bespoke', brand: 'Zayrah', cats: ['perfumes', 'attars'], hidden: true,
+    name: 'Bespoke Blend', sub: 'Made for you by our perfumer',
+    img: 'img/perfumer-pour.webp',
+    desc: 'A perfume or attar blended to your brief at our Kareli counter.',
+    options: [{ label: 'Perfume 50 ml', price: 1999 }, { label: 'Perfume 100 ml', price: 2999 }, { label: 'Attar 6 ml', price: 999 }, { label: 'Attar 12 ml', price: 1699 }] },
+
   /* ---------- Threads modest wear ---------- */
   { id: 'farasha-kaftan', brand: 'Threads', cats: ['abayas'], badge: 'Royal bottle green', pair: ['hijab-simple', 'carpet-madinah'],
     name: 'Farasha Kaftan Abaya', sub: 'Royal bottle green · fluid satin',
