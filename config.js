@@ -20,6 +20,17 @@ window.STORE = {
   deliveryDays: '3–7 working days',
   exchangeDays: 7,
 
+  // Bundle offer (like "any 3 perfumes for ₹X" on big D2C sites). SAMPLE — confirm with client.
+  // Set to null to switch off.
+  bundle: { min: 2, percent: 10, cats: ['perfumes', 'attars'], label: 'Any 2 fragrances — 10% off' },
+
+  // Rotating messages in the top bar
+  offerBar: [
+    '<b>Online payment only</b> — UPI · Cards · Net banking · Wallets',
+    '<b>Any 2 fragrances: 10% off</b> — applied automatically in your bag',
+    'Free delivery on orders above ₹1,499 · Dispatch in 1–2 working days'
+  ],
+
   // Payments — ONLINE ONLY. Paste the Razorpay Key ID (rzp_live_...) to go live.
   // Leave empty to run the site in demo mode (no money is taken).
   razorpayKeyId: '',

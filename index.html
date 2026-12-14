@@ -20,9 +20,7 @@
 </head>
 <body>
 
-<div class="topbar">
-  <p><b>Online payment only</b> — UPI · Cards · Net banking · Wallets <span class="sep">|</span> <span class="fd">Free delivery above <span data-free></span></span></p>
-</div>
+<div class="topbar"><p id="offerbar"><b>Online payment only</b> — UPI · Cards · Net banking · Wallets</p></div>
 
 <header class="head" id="top">
   <a href="#top" class="brand" aria-label="Threads N Fragrances home">
@@ -81,6 +79,29 @@
     </div>
   </div>
 
+
+  <!-- DEALS -->
+  <section class="deals" aria-label="Offers">
+    <a href="#shop" class="deal d1" data-filter="perfumes">
+      <small>Bundle offer</small>
+      <b data-bundle-title>Any 2 fragrances</b>
+      <span data-bundle-sub>10% off, applied in your bag</span>
+      <img src="img/bonvoyage-boxes.webp" alt="" loading="lazy">
+    </a>
+    <a href="#shop" class="deal d2" data-filter="budget">
+      <small>Gifting</small>
+      <b>Gifts under ₹1,500</b>
+      <span>Attars, hijabs &amp; burners</span>
+      <img src="img/hijab-box.webp" alt="" loading="lazy">
+    </a>
+    <button class="deal d3" data-quick="discovery-set">
+      <small>New to Zayrah?</small>
+      <b>Try 6 before you buy</b>
+      <span>Discovery Set · 6 × 8 ml</span>
+      <img src="img/discovery-box.webp" alt="" loading="lazy">
+    </button>
+  </section>
+
   <!-- SHOP -->
   <section class="shop" id="shop">
     <div class="sec-head">
@@ -96,6 +117,8 @@
         <button class="chip" data-chip="abayas">Abayas</button>
         <button class="chip" data-chip="hijabs">Hijabs</button>
         <button class="chip" data-chip="gifts">Gifts</button>
+        <button class="chip" data-chip="budget">Under ₹1,500</button>
+        <select class="sort" id="sort" aria-label="Sort products"><option value="">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select>
       </div>
     </div>
     <div class="grid" id="grid"></div>
@@ -136,6 +159,18 @@
       <img src="img/perfumer-pipette.webp" alt="Perfumer measuring oil with a pipette" loading="lazy">
       <img src="img/perfumer-test.webp" alt="Perfumer testing a blend on a strip" loading="lazy">
     </div>
+  </section>
+
+
+  <!-- ATTAR GUIDE -->
+  <section class="guide">
+    <div class="sec-head"><div><p class="kicker">New to attars?</p><h2>Three drops, <em>all day long</em></h2></div>
+      <a href="#shop" class="btn btn-line" data-filter="attars">Shop attars</a></div>
+    <ol class="guide-steps">
+      <li><img src="img/attar-pour.webp" alt="Attar oil in a crystal bottle" loading="lazy"><b>1</b><h3>Dab, don't spray</h3><p>Attars are pure oil with no alcohol. One small dab on each wrist, behind the ears and on the collar.</p></li>
+      <li><img src="img/divine-duo.webp" alt="Divine perfume with a matching attar" loading="lazy"><b>2</b><h3>Layer for longer</h3><p>Put the attar on first and spray a Zayrah perfume over it. The oil holds the spray on your skin for hours.</p></li>
+      <li><img src="img/mabkhara-gold.webp" alt="Gold bakhoor burner" loading="lazy"><b>3</b><h3>Finish with bakhoor</h3><p>Let oud smoke from the mabkhara drift over your clothes and abaya. It's how the scent is worn across the Gulf.</p></li>
+    </ol>
   </section>
 
   <!-- REVIEWS -->
@@ -238,6 +273,8 @@
 
 <!-- POLICY -->
 <aside class="sheet policy" id="policy" role="dialog" aria-modal="true" aria-label="Policy" hidden></aside>
+
+<button class="mbar" id="mbar" data-open-cart hidden><span><i data-count>0</i> in bag</span><b>View bag · <span data-mtotal></span></b></button>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

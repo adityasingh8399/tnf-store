@@ -23,11 +23,23 @@
   $$('[data-wa]').forEach(e => e.href = waLink('Hi Threads N Fragrances, I have a question about an order.'));
   $$('[data-hours]').forEach(t => t.innerHTML = S.hours.map(([d, h]) => `<tr><td>${d}</td><td>${h}</td></tr>`).join(''));
 
+  const ob = $('#offerbar');
+  if (S.offerBar && S.offerBar.length > 1) {
+    let oi = 0;
+    setInterval(() => { ob.classList.add('fade'); setTimeout(() => { oi = (oi + 1) % S.offerBar.length; ob.innerHTML = S.offerBar[oi]; ob.classList.remove('fade'); }, 350); }, 4500);
+  }
+  if (S.bundle) { $$('[data-bundle-title]').forEach(e => e.textContent = `Any ${S.bundle.min} fragrances`); $$('[data-bundle-sub]').forEach(e => e.textContent = `${S.bundle.percent}% off, applied in your bag`); }
+  else $$('.deal.d1').forEach(e => e.remove());
+  const isSimple = p => p.options.length === 1 && !p.choices && !p.sizes;
+  const inBundle = p => S.bundle && p.cats.some(c => S.bundle.cats.includes(c));
+
   /* ---------- shop grid ---------- */
   let filter = 'all';
   const grid = $('#grid');
   function renderGrid() {
-    const list = filter === 'all' ? P : P.filter(p => p.cats.includes(filter));
+    let list = filter === 'all' ? P.slice() : filter === 'budget' ? P.filter(p => minPrice(p) <= 1500) : P.filter(p => p.cats.includes(filter));
+    const so = $('#sort').value;
+    if (so) list.sort((a, b) => so === 'low' ? minPrice(a) - minPrice(b) : minPrice(b) - minPrice(a));
     grid.innerHTML = list.map((p, i) => `
       <article class="card" data-quick="${p.id}" style="animation-delay:${Math.min(i, 8) * 40}ms" tabindex="0" aria-label="${esc(p.name)}">
         <div class="card-img">
@@ -40,7 +52,8 @@
           <div class="card-brand">${p.brand}</div>
           <h3>${esc(p.name)}</h3>
           <div class="card-sub">${esc(p.sub)}</div>
-          <div class="card-price">${p.options.length > 1 ? '<small>from </small>' : ''}${inr(minPrice(p))}</div>
+          <div class="card-price">${p.options.length > 1 ? '<small>from </small>' : ''}${inr(minPrice(p))}${p.options[0].mrp ? `<s>${inr(p.options[0].mrp)}</s>` : ''}</div>
+          <div class="add-row"><button class="add-btn" ${isSimple(p) ? `data-qadd="${p.id}"` : `data-quick="${p.id}"`}>${isSimple(p) ? 'Add to bag' : 'Choose options'}</button></div>
         </div>
       </article>`).join('');
   }
@@ -50,6 +63,7 @@
     renderGrid();
   }
   $$('.chip').forEach(c => c.addEventListener('click', () => setFilter(c.dataset.chip)));
+  $('#sort').addEventListener('change', renderGrid);
   $$('[data-filter]').forEach(a => a.addEventListener('click', () => setFilter(a.dataset.filter)));
   renderGrid();
 
@@ -73,6 +87,8 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
   document.addEventListener('click', e => {
     if (e.target.closest('[data-close]')) close();
+    const qa = e.target.closest('[data-qadd]');
+    if (qa) { e.preventDefault(); e.stopPropagation(); addLine({ id: qa.dataset.qadd, opt: 0, choice: '', size: '', qty: 1 }); toast(byId(qa.dataset.qadd).name + ' added to bag'); return; }
     const q = e.target.closest('[data-quick]');
     if (q) { e.preventDefault(); showProduct(q.dataset.quick); }
     if (e.target.closest('[data-open-cart]')) showCart();
@@ -87,7 +103,7 @@
   let sel = null;
   function showProduct(id) {
     const p = byId(id); if (!p) return;
-    sel = { id, opt: 0, choice: p.choices ? null : undefined, size: p.sizes ? null : undefined, qty: 1, img: p.img };
+    sel = { id, opt: 0, choice: p.choices ? null : undefined, size: p.sizes ? null : undefined, qty: 1, img: p.img, pairs: {} };
     drawProduct();
     open(sheet);
   }
@@ -105,8 +121,11 @@
           <div class="card-brand">${p.brand === 'Zayrah' ? 'Zayrah Fragrances' : 'Threads N Fragrances'}</div>
           <h2>${esc(p.name)}</h2>
           <div class="card-sub">${esc(p.sub)}</div>
-          <div class="pd-price">${inr(o.price)}</div>
+          <div class="pd-price">${inr(o.price)}${o.mrp ? ` <s style="font-size:16px;color:var(--ink2);font-weight:500">${inr(o.mrp)}</s>` : ''}</div>
+          ${inBundle(p) ? `<div class="offer-line">🎁 ${esc(S.bundle.label)} — add one more fragrance and it's applied automatically.</div>` : ''}
           <p class="pd-desc">${esc(p.desc)}</p>
+          <div class="perks">${perksFor(p).map(([i, t]) => `<div><i>${i}</i>${t}</div>`).join('')}</div>
+          ${p.cats.includes('perfumes') && p.id !== 'discovery-set' ? `<div class="nudge"><span>First time buying <b>Zayrah</b>? Try six scents first.</span><button data-quick="discovery-set">Discovery Set ${inr(minPrice(byId('discovery-set')))}</button></div>` : ''}
           ${p.options.length > 1 ? `<div class="opt"><span>${p.cats.includes('perfumes') || p.cats.includes('attars') ? 'Size' : 'Option'}</span><div class="opt-row">${p.options.map((x, i) => `<button data-opt="${i}" class="${i === sel.opt ? 'on' : ''}">${esc(x.label)}<small>${inr(x.price)}</small></button>`).join('')}</div></div>` : ''}
           ${p.choices ? `<div class="opt"><span>${esc(p.choices.label)}</span><div class="opt-row">${p.choices.list.map(c => `<button data-choice="${esc(c)}" class="${c === sel.choice ? 'on' : ''}">${esc(c)}</button>`).join('')}</div></div>` : ''}
           ${p.sizes ? `<div class="opt"><span>Length</span><div class="opt-row">${p.sizes.map(c => `<button data-size="${esc(c)}" class="${c === sel.size ? 'on' : ''}">${esc(c)}</button>`).join('')}</div><a class="size-help" href="${waLink(`Hi, I need help choosing a size for the ${p.name}.`)}" target="_blank" rel="noopener">Not sure of your size? Ask us on WhatsApp</a></div>` : ''}
@@ -114,10 +133,32 @@
             <div class="qty"><button data-q="-1" aria-label="Less">−</button><span>${sel.qty}</span><button data-q="1" aria-label="More">+</button></div>
             <button class="btn btn-dark" data-add>Add to bag · ${inr(o.price * sel.qty)}</button>
           </div>
+          ${pairHtml(p)}
           <p class="pd-note">🔒 Prepaid order — pay by UPI, card or net banking at checkout. Ships in ${S.dispatchDays}.</p>
+          <p class="ask">Questions about this? <a href="${waLink(`Hi, I have a question about ${p.name}.`)}" target="_blank" rel="noopener">Ask us on WhatsApp</a> — we reply within the day.</p>
         </div>
       </div>`;
   }
+  function perksFor(p) {
+    const k = [];
+    if (p.cats.includes('attars')) k.push(['💧', 'Alcohol-free oil']);
+    if (p.cats.includes('perfumes') || p.cats.includes('attars')) k.push(['🧪', 'IFRA-certified oils']);
+    if (p.cats.includes('abayas')) k.push(['✈️', 'Dubai import']);
+    if (p.cats.includes('hijabs') || p.cats.includes('abayas')) k.push(['🔄', `${S.exchangeDays}-day exchange`]);
+    if (p.cats.includes('bakhoor')) k.push(['🏠', 'Fills the room']);
+    k.push(['🎁', 'Gift-ready packing'], ['📍', 'Packed in Prayagraj'], ['🔒', 'Secure prepaid']);
+    return k.slice(0, 4);
+  }
+  function pairHtml(p) {
+    const list = (p.pair || []).map(byId).filter(x => x && !x.sizes);
+    if (!list.length) return '';
+    return `<div class="pair"><span>Pair it with</span>${list.map(x => `<label><input type="checkbox" data-pair="${x.id}" ${sel.pairs[x.id] !== undefined ? 'checked' : ''}><img src="${x.img}" alt=""><span>${esc(x.name)}<small>${esc(x.options[0].label)}${x.choices ? ' · ' + `<select data-pchoice="${x.id}" onclick="event.stopPropagation()">${x.choices.list.map(c => `<option ${sel.pairs[x.id] === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select>` : ''}</small></span><b>${inr(x.options[0].price)}</b></label>`).join('')}</div>`;
+  }
+  sheet.addEventListener('change', e => {
+    const t = e.target;
+    if (t.dataset.pair) { const x = byId(t.dataset.pair); if (t.checked) sel.pairs[x.id] = x.choices ? $(`[data-pchoice="${x.id}"]`, sheet).value : ''; else delete sel.pairs[x.id]; }
+    if (t.dataset.pchoice && sel.pairs[t.dataset.pchoice] !== undefined) sel.pairs[t.dataset.pchoice] = t.value;
+  });
   sheet.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.img) sel.img = b.dataset.img;
@@ -133,13 +174,18 @@
     const p = byId(sel.id);
     if (p.choices && !sel.choice) return toast(`Please choose a ${p.choices.label.toLowerCase()}`);
     if (p.sizes && !sel.size) return toast('Please choose a length');
-    const key = [sel.id, sel.opt, sel.choice || '', sel.size || ''].join('|');
-    const hit = cart.find(l => l.key === key);
-    if (hit) hit.qty = Math.min(10, hit.qty + sel.qty);
-    else cart.push({ key, id: sel.id, opt: sel.opt, choice: sel.choice || '', size: sel.size || '', qty: sel.qty });
+    addLine({ id: sel.id, opt: sel.opt, choice: sel.choice || '', size: sel.size || '', qty: sel.qty }, true);
+    Object.entries(sel.pairs).forEach(([id, choice]) => addLine({ id, opt: 0, choice, size: '', qty: 1 }, true));
     saveCart();
     showCart();
     const bb = $('.bag-btn'); bb.classList.remove('bump'); void bb.offsetWidth; bb.classList.add('bump');
+  }
+
+  function addLine(l, quiet) {
+    const key = [l.id, l.opt, l.choice, l.size].join('|');
+    const hit = cart.find(x => x.key === key);
+    if (hit) hit.qty = Math.min(10, hit.qty + l.qty); else cart.push({ key, ...l });
+    if (!quiet) { saveCart(); const bb = $('.bag-btn'); bb.classList.remove('bump'); void bb.offsetWidth; bb.classList.add('bump'); }
   }
 
   /* ---------- cart ---------- */
@@ -148,12 +194,19 @@
   const lineInfo = l => { const p = byId(l.id), o = p.options[l.opt]; return { p, o, label: [o.label, l.choice, l.size].filter(Boolean).join(' · '), total: o.price * l.qty }; };
   const totals = () => {
     const sub = cart.reduce((s, l) => s + lineInfo(l).total, 0);
-    const ship = sub === 0 || sub >= S.freeShippingAbove ? 0 : S.shippingFee;
-    return { sub, ship, total: sub + ship, count: cart.reduce((s, l) => s + l.qty, 0) };
+    const bl = cart.filter(l => inBundle(byId(l.id)));
+    const bUnits = bl.reduce((s, l) => s + l.qty, 0);
+    const disc = S.bundle && bUnits >= S.bundle.min ? Math.round(bl.reduce((s, l) => s + lineInfo(l).total, 0) * S.bundle.percent / 100) : 0;
+    const after = sub - disc;
+    const ship = sub === 0 || after >= S.freeShippingAbove ? 0 : S.shippingFee;
+    return { sub, disc, bUnits, ship, total: after + ship, count: cart.reduce((s, l) => s + l.qty, 0) };
   };
   function saveCart() {
     localStorage.setItem('tnf-cart', JSON.stringify(cart));
-    $$('[data-count]').forEach(e => e.textContent = totals().count);
+    const tt = totals();
+    $$('[data-count]').forEach(e => e.textContent = tt.count);
+    $$('[data-mtotal]').forEach(e => e.textContent = inr(tt.total));
+    $('#mbar').hidden = !tt.count;
   }
   saveCart();
   const lineHtml = (l, i, edit) => {
@@ -164,12 +217,17 @@
   };
   function drawCart() {
     const t = totals();
-    $('#cartItems').innerHTML = cart.length ? cart.map((l, i) => lineHtml(l, i, true)).join('')
+    const left = S.freeShippingAbove - (t.sub - t.disc);
+    const inCart = new Set(cart.map(l => l.id));
+    const ups = P.filter(p => !inCart.has(p.id) && isSimple(p)).sort((a, b) => Math.abs(minPrice(a) - Math.max(left, 500)) - Math.abs(minPrice(b) - Math.max(left, 500))).slice(0, 4);
+    const bundleMsg = !S.bundle ? '' : t.disc ? `<div class="offer-line">🎉 ${esc(S.bundle.label)} applied — you save ${inr(t.disc)}</div>` : t.bUnits ? `<div class="offer-line">Add ${S.bundle.min - t.bUnits} more fragrance to get ${S.bundle.percent}% off</div>` : '';
+    $('#cartItems').innerHTML = cart.length ? cart.map((l, i) => lineHtml(l, i, true)).join('') + (ups.length ? `<div class="upsell"><span>Often added</span><div class="upsell-row">${ups.map(p => `<button data-qadd="${p.id}"><img src="${p.img}" alt=""><b>${esc(p.name)}</b>${inr(minPrice(p))} · <u>Add</u></button>`).join('')}</div></div>` : '')
       : `<div class="empty"><h4>Your bag is empty</h4><p>Start with the Discovery Set if you're new to Zayrah.</p><button class="btn btn-dark" data-quick="discovery-set" style="margin-top:18px">See the Discovery Set</button></div>`;
-    const left = S.freeShippingAbove - t.sub;
     $('#cartFoot').innerHTML = cart.length ? `
+      ${bundleMsg}
       <div class="freebar">${left > 0 ? `Add ${inr(left)} more for free delivery` : 'You get free delivery 🎉'}<i style="--p:${Math.min(100, t.sub / S.freeShippingAbove * 100)}%"></i></div>
       <div class="sum"><span>Subtotal</span><span>${inr(t.sub)}</span></div>
+      ${t.disc ? `<div class="sum disc"><span>Bundle discount</span><span>−${inr(t.disc)}</span></div>` : ''}
       <div class="sum"><span>Delivery</span><span>${t.ship ? inr(t.ship) : 'Free'}</span></div>
       <div class="sum total"><span>Total</span><span>${inr(t.total)}</span></div>
       <button class="btn btn-dark" data-checkout>Checkout · pay online</button>
@@ -182,6 +240,7 @@
     if (b.dataset.lq) { const [i, d] = b.dataset.lq.split('|').map(Number); cart[i].qty = Math.max(1, Math.min(10, cart[i].qty + d)); }
     else if (b.dataset.rm) cart.splice(+b.dataset.rm, 1);
     else if (b.hasAttribute('data-checkout')) return showCheckout();
+    else if (b.dataset.qadd) { setTimeout(drawCart); return; }
     else return;
     saveCart(); drawCart();
   });
@@ -217,6 +276,7 @@
           ${cart.map((l, i) => lineHtml(l, i, false)).join('')}
           <div style="margin-top:14px">
             <div class="sum"><span>Subtotal</span><span>${inr(t.sub)}</span></div>
+            ${t.disc ? `<div class="sum disc"><span>Bundle discount</span><span>−${inr(t.disc)}</span></div>` : ''}
             <div class="sum"><span>Delivery</span><span>${t.ship ? inr(t.ship) : 'Free'}</span></div>
             <div class="sum total"><span>To pay</span><span>${inr(t.total)}</span></div>
           </div>
@@ -295,7 +355,7 @@
     const msg = [
       `*New paid order ${orderId}*`,
       `Payment ID: ${paymentId}`,
-      `Amount paid: ${inr(t.total)}`,
+      `Amount paid: ${inr(t.total)}${t.disc ? ` (bundle discount ${inr(t.disc)})` : ''}`,
       '', ...items.map(i => '• ' + i), '',
       `Name: ${d.name}`, `Phone: ${d.phone}`,
       `Ship to: ${d.address}, ${d.city}, ${d.state} - ${d.pin}`,
