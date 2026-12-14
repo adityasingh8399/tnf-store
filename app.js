@@ -438,7 +438,7 @@
         order_id: rzpOrder ? rzpOrder.id : undefined,
         name: 'Threads N Fragrances',
         description: `Order ${orderId}`,
-        image: new URL('img/logo.webp', location.href).href,
+        image: new URL('img/logo-tnf.webp', location.href).href,
         prefill: { name: d.name, contact: '+91' + d.phone, email: d.email || undefined },
         notes: { order: orderId, ship_to: `${d.address}, ${d.city}, ${d.state} ${d.pin}`.slice(0, 250), items: items.join('; ').slice(0, 250) },
         theme: { color: '#16100d' },
