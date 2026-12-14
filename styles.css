@@ -763,3 +763,7 @@ section{padding-top:clamp(64px,8vw,130px);padding-bottom:clamp(64px,8vw,130px)}
   .field input,.field select,.field textarea{font-size:16px} /* stops iPhone zooming into inputs */
 }
 .bespoke-img{aspect-ratio:3/4.2;object-position:50% 78%;max-width:420px}
+.guide-steps img{aspect-ratio:4/4.6;border-radius:6px}
+.guide-steps img.g1{object-position:50% 45%}
+.guide-steps img.g2{object-position:50% 55%}
+.guide-steps img.g3{object-position:50% 62%}
