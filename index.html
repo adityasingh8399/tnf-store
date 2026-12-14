@@ -10,7 +10,6 @@
 <meta property="og:image" content="img/studio.webp">
 <meta name="theme-color" content="#16100d">
 <link rel="icon" href="img/logo.webp">
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -45,8 +44,28 @@
   <section class="story" id="story" aria-label="Zayrah signature bottle">
     <div class="story-stage">
       <div class="story-bg" aria-hidden="true"></div>
-      <canvas id="gl" aria-hidden="true"></canvas>
-      <img class="story-fallback" src="img/signature-50.webp" alt="Zayrah signature perfume bottle">
+      <div class="bigword" aria-hidden="true">ZAYRAH</div>
+      <div class="smoke" aria-hidden="true"><i></i><i></i><i></i></div>
+      <canvas id="dust" aria-hidden="true"></canvas>
+      <div class="product" id="product3d">
+        <div class="product-move">
+          <div class="halo" aria-hidden="true"></div>
+          <div class="orbit" aria-hidden="true"></div>
+          <div class="fan" aria-hidden="true">
+            <img src="img/zayrah-50-cut.webp" alt="" style="--i:-2"><img src="img/zayrah-50-cut.webp" alt="" style="--i:-1"><img src="img/zayrah-50-cut.webp" alt="" style="--i:1"><img src="img/zayrah-50-cut.webp" alt="" style="--i:2">
+          </div>
+          <span class="orbit-dot" aria-hidden="true"></span>
+          <div class="bottle-wrap">
+            <img class="bottle" src="img/zayrah-50-cut.webp" alt="Zayrah 50 ml Eau de Parfum — round glass flacon with black sphere cap" fetchpriority="high">
+            <div class="shine" aria-hidden="true"></div>
+            <span class="hot h1"><i></i><b>Black sphere cap</b></span>
+            <span class="hot h2"><i></i><b>Gold collar</b></span>
+            <span class="hot h3"><i></i><b>Round glass flacon · 50 ml</b></span>
+          </div>
+          <img class="reflection" src="img/zayrah-50-cut.webp" alt="" aria-hidden="true">
+          <div class="floor" aria-hidden="true"></div>
+        </div>
+      </div>
 
       <div class="beat b0 on">
         <p class="eyebrow">Kareli · Prayagraj</p>
@@ -61,7 +80,7 @@
 
       <div class="beat b1">
         <p class="kicker">The signature flacon</p>
-        <h2>Blended by hand, <em>sealed in glass.</em></h2>
+        <h2>Blended by hand, <em>sealed&nbsp;in glass.</em></h2>
         <p>Every Zayrah perfume is mixed at our counter in Kareli with IFRA-certified oils, then finished with the black sphere cap you'll see on our shelves.</p>
         <dl class="mini-facts"><div><dt>500+</dt><dd>inspired fragrances</dd></div><div><dt>IFRA</dt><dd>certified oils</dd></div><div><dt>NEESH</dt><dd>official partner</dd></div></dl>
         <a href="#shop" class="btn btn-gold" data-filter="perfumes">Shop perfumes</a>
@@ -280,7 +299,6 @@
 <script src="products.js"></script>
 <script src="app.js"></script>
 <script src="motion.js"></script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"}}</script>
-<script type="module" src="scene.js"></script>
+<script src="story.js"></script>
 </body>
 </html>
