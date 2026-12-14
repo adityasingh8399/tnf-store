@@ -28,7 +28,7 @@ window.STORE = {
   offerBar: [
     '<b>Online payment only</b> — UPI · Cards · Net banking · Wallets',
     '<b>Any 2 fragrances: 10% off</b> — applied automatically in your bag',
-    'Free delivery on orders above ₹1,499 · Dispatch in 1–2 working days'
+    'Complimentary delivery above ₹1,499 · Dispatched in 1–2 working days'
   ],
 
   // Payments — ONLINE ONLY. Paste the Razorpay Key ID (rzp_live_...) to go live.

@@ -122,7 +122,7 @@
           <h2>${esc(p.name)}</h2>
           <div class="card-sub">${esc(p.sub)}</div>
           <div class="pd-price">${inr(o.price)}${o.mrp ? ` <s style="font-size:16px;color:var(--ink2);font-weight:500">${inr(o.mrp)}</s>` : ''}</div>
-          ${inBundle(p) ? `<div class="offer-line">🎁 ${esc(S.bundle.label)} — add one more fragrance and it's applied automatically.</div>` : ''}
+          ${inBundle(p) ? `<div class="offer-line">${esc(S.bundle.label)} — add one more fragrance and it's applied automatically.</div>` : ''}
           <p class="pd-desc">${esc(p.desc)}</p>
           <div class="perks">${perksFor(p).map(([i, t]) => `<div><i>${i}</i>${t}</div>`).join('')}</div>
           ${p.cats.includes('perfumes') && p.id !== 'discovery-set' ? `<div class="nudge"><span>First time buying <b>Zayrah</b>? Try six scents first.</span><button data-quick="discovery-set">Discovery Set ${inr(minPrice(byId('discovery-set')))}</button></div>` : ''}
@@ -134,19 +134,19 @@
             <button class="btn btn-dark" data-add>Add to bag · ${inr(o.price * sel.qty)}</button>
           </div>
           ${pairHtml(p)}
-          <p class="pd-note">🔒 Prepaid order — pay by UPI, card or net banking at checkout. Ships in ${S.dispatchDays}.</p>
+          <p class="pd-note">Prepaid order — pay by UPI, card or net banking at checkout. Ships in ${S.dispatchDays}.</p>
           <p class="ask">Questions about this? <a href="${waLink(`Hi, I have a question about ${p.name}.`)}" target="_blank" rel="noopener">Ask us on WhatsApp</a> — we reply within the day.</p>
         </div>
       </div>`;
   }
   function perksFor(p) {
     const k = [];
-    if (p.cats.includes('attars')) k.push(['💧', 'Alcohol-free oil']);
-    if (p.cats.includes('perfumes') || p.cats.includes('attars')) k.push(['🧪', 'IFRA-certified oils']);
-    if (p.cats.includes('abayas')) k.push(['✈️', 'Dubai import']);
-    if (p.cats.includes('hijabs') || p.cats.includes('abayas')) k.push(['🔄', `${S.exchangeDays}-day exchange`]);
-    if (p.cats.includes('bakhoor')) k.push(['🏠', 'Fills the room']);
-    k.push(['🎁', 'Gift-ready packing'], ['📍', 'Packed in Prayagraj'], ['🔒', 'Secure prepaid']);
+    if (p.cats.includes('attars')) k.push(['', 'Alcohol-free oil']);
+    if (p.cats.includes('perfumes') || p.cats.includes('attars')) k.push(['', 'IFRA-certified oils']);
+    if (p.cats.includes('abayas')) k.push(['', 'Dubai import']);
+    if (p.cats.includes('hijabs') || p.cats.includes('abayas')) k.push(['', `${S.exchangeDays}-day exchange`]);
+    if (p.cats.includes('bakhoor')) k.push(['', 'Fills the room']);
+    k.push(['', 'Gift-ready packing'], ['', 'Packed in Prayagraj'], ['', 'Secure prepaid']);
     return k.slice(0, 4);
   }
   function pairHtml(p) {
@@ -220,18 +220,18 @@
     const left = S.freeShippingAbove - (t.sub - t.disc);
     const inCart = new Set(cart.map(l => l.id));
     const ups = P.filter(p => !inCart.has(p.id) && isSimple(p)).sort((a, b) => Math.abs(minPrice(a) - Math.max(left, 500)) - Math.abs(minPrice(b) - Math.max(left, 500))).slice(0, 4);
-    const bundleMsg = !S.bundle ? '' : t.disc ? `<div class="offer-line">🎉 ${esc(S.bundle.label)} applied — you save ${inr(t.disc)}</div>` : t.bUnits ? `<div class="offer-line">Add ${S.bundle.min - t.bUnits} more fragrance to get ${S.bundle.percent}% off</div>` : '';
+    const bundleMsg = !S.bundle ? '' : t.disc ? `<div class="offer-line">${esc(S.bundle.label)} applied — you save ${inr(t.disc)}</div>` : t.bUnits ? `<div class="offer-line">Add ${S.bundle.min - t.bUnits} more fragrance to get ${S.bundle.percent}% off</div>` : '';
     $('#cartItems').innerHTML = cart.length ? cart.map((l, i) => lineHtml(l, i, true)).join('') + (ups.length ? `<div class="upsell"><span>Often added</span><div class="upsell-row">${ups.map(p => `<button data-qadd="${p.id}"><img src="${p.img}" alt=""><b>${esc(p.name)}</b>${inr(minPrice(p))} · <u>Add</u></button>`).join('')}</div></div>` : '')
-      : `<div class="empty"><h4>Your bag is empty</h4><p>Start with the Discovery Set if you're new to Zayrah.</p><button class="btn btn-dark" data-quick="discovery-set" style="margin-top:18px">See the Discovery Set</button></div>`;
+      : `<div class="empty"><h4>Your bag awaits</h4><p>Start with the Discovery Set if you're new to Zayrah.</p><button class="btn btn-dark" data-quick="discovery-set" style="margin-top:18px">See the Discovery Set</button></div>`;
     $('#cartFoot').innerHTML = cart.length ? `
       ${bundleMsg}
-      <div class="freebar">${left > 0 ? `Add ${inr(left)} more for free delivery` : 'You get free delivery 🎉'}<i style="--p:${Math.min(100, t.sub / S.freeShippingAbove * 100)}%"></i></div>
+      <div class="freebar">${left > 0 ? `Add ${inr(left)} for complimentary delivery` : 'Complimentary delivery unlocked'}<i style="--p:${Math.min(100, t.sub / S.freeShippingAbove * 100)}%"></i></div>
       <div class="sum"><span>Subtotal</span><span>${inr(t.sub)}</span></div>
       ${t.disc ? `<div class="sum disc"><span>Bundle discount</span><span>−${inr(t.disc)}</span></div>` : ''}
       <div class="sum"><span>Delivery</span><span>${t.ship ? inr(t.ship) : 'Free'}</span></div>
       <div class="sum total"><span>Total</span><span>${inr(t.total)}</span></div>
       <button class="btn btn-dark" data-checkout>Checkout · pay online</button>
-      <div class="secure">🔒 UPI · Cards · Net banking — no cash on delivery</div>` : '';
+      <div class="secure">UPI · Cards · Net banking — no cash on delivery</div>` : '';
     $('#cartFoot').hidden = !cart.length;
   }
   function showCart() { drawCart(); open($('#cart')); }
@@ -259,7 +259,7 @@
       <div class="co">
         <form class="co-form" novalidate>
           <h2>Checkout</h2>
-          <div class="prepaid"><span>🔒</span><div><b>We accept online payment only.</b> Pay by UPI, debit/credit card, net banking or wallet on the next screen. Cash on delivery is not available.</div></div>
+          <div class="prepaid"><span></span><div><b>We accept online payment only.</b> Pay by UPI, debit/credit card, net banking or wallet on the next screen. Cash on delivery is not available.</div></div>
           <div class="row2">${field('name', 'Full name', 'text', 'autocomplete="name"')}${field('phone', 'Mobile number (WhatsApp)', 'tel', 'inputmode="numeric" maxlength="10" autocomplete="tel-national"', 'Enter a 10-digit mobile number')}</div>
           ${field('email', 'Email (for payment receipt)', 'email', 'autocomplete="email"', 'Enter a valid email')}
           <div class="field" data-f="address"><label for="f-address">House / flat, street, area</label><textarea id="f-address" name="address" rows="2" autocomplete="street-address">${esc(saved.address || '')}</textarea><div class="err">Required</div></div>
@@ -368,7 +368,7 @@
     co.innerHTML = `
       <button class="x" data-close aria-label="Close">×</button>
       <div class="done">
-        <div class="tick">✓</div>
+        <div class="tick">✦</div>
         <h2>Payment received</h2>
         <p>Thank you, ${esc(d.name.split(' ')[0])}. Your order is confirmed.</p>
         <div class="oid">${orderId}</div>
