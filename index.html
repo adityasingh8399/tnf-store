@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=202612141307">
+<link rel="stylesheet" href="styles.css?v=202612141314">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Store","name":"Threads N Fragrances & Zayrah Fragrances","image":"img/storefront.webp","telephone":"+917420089439","address":{"@type":"PostalAddress","streetAddress":"Shop No. 3, Lower Ground, Khyber Apartments, near Softy Corner Cafe, GTB Nagar, Kareli","addressLocality":"Prayagraj","addressRegion":"Uttar Pradesh","postalCode":"211016","addressCountry":"IN"},"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.8","reviewCount":"90"},"paymentAccepted":"UPI, Credit Card, Debit Card, Net Banking"}
 </script>
@@ -23,6 +23,7 @@
 <div class="topbar"><p id="offerbar"><b>Online payment only</b> — UPI · Cards · Net banking · Wallets</p></div>
 
 <header class="head" id="top">
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><i></i><i></i><i></i></button>
   <nav class="nav" aria-label="Main">
     <a href="#shop" data-filter="perfumes">Fragrance</a>
     <a href="#shop" data-filter="attars">Attars</a>
@@ -39,6 +40,33 @@
     <button class="bag-btn" data-open-cart aria-label="Open bag">Bag <i data-count>0</i></button>
   </div>
 </header>
+
+<div class="mnav-backdrop" id="mnavBackdrop" hidden></div>
+<nav class="mnav" id="mnav" aria-label="Menu" hidden>
+  <div class="mnav-head"><b>Threads <i>N</i> Fragrances</b><button class="mnav-x" id="mnavClose" aria-label="Close menu">×</button></div>
+  <p class="mnav-label">Shop</p>
+  <div class="mnav-grid">
+    <a href="#shop" data-filter="perfumes"><img src="img/p-bon-voyage.webp" alt="" loading="lazy">Perfumes</a>
+    <a href="#shop" data-filter="attars"><img src="img/p-carpet-madinah.webp" alt="" loading="lazy">Attars</a>
+    <a href="#shop" data-filter="abayas"><img src="img/p-farasha-kaftan.webp" alt="" loading="lazy">Abayas</a>
+    <a href="#shop" data-filter="hijabs"><img src="img/p-hijab-simple.webp" alt="" loading="lazy">Hijabs</a>
+    <a href="#shop" data-filter="bakhoor"><img src="img/mabkhara-gold.webp" alt="" loading="lazy">Bakhoor</a>
+    <a href="#shop" data-filter="gifts"><img src="img/p-hijab-hamper.webp" alt="" loading="lazy">Gifts</a>
+  </div>
+  <a class="mnav-feature" href="#bespoke"><span>New</span><b>Create your own perfume</b><small>Blended for you by our perfumer</small></a>
+  <p class="mnav-label">Explore</p>
+  <div class="mnav-links">
+    <a href="#reviews">Customer reviews</a>
+    <a href="#visit">Visit the studio</a>
+    <a href="#policy-shipping">Shipping &amp; delivery</a>
+    <a href="#policy-refund">Exchange &amp; refunds</a>
+  </div>
+  <p class="mnav-label">Need help?</p>
+  <div class="mnav-help">
+    <a class="mh-wa" data-wa-msg="Hi! I would like to know the status of my order. My order number is: " target="_blank" rel="noopener">Track my order on WhatsApp</a>
+    <a class="mh-call" href="tel:+917420089439">Call +91 74200 89439</a>
+  </div>
+</nav>
 
 <main>
   <!-- HERO -->
@@ -123,6 +151,7 @@
         <button class="chip" data-chip="gifts">Gifts</button>
         <button class="chip" data-chip="budget">Under ₹1,500</button>
       </div>
+      <div class="searchwrap"><input type="search" id="q" placeholder="Search perfumes, attars, abayas…" aria-label="Search products" autocomplete="off"></div>
       <div class="sortwrap">
         <select class="sort" id="sort" aria-label="Sort products"><option value="">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select>
       </div>
@@ -334,12 +363,13 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="config.js?v=202612141307"></script>
-<script src="products.js?v=202612141307"></script>
-<script src="app.js?v=202612141307"></script>
-<script src="motion.js?v=202612141307"></script>
-<script src="builder.js?v=202612141307"></script>
-<script src="chat.js?v=202612141307"></script>
-<script src="hero.js?v=202612141307"></script>
+<script src="config.js?v=202612141314"></script>
+<script src="products.js?v=202612141314"></script>
+<script src="app.js?v=202612141314"></script>
+<script src="motion.js?v=202612141314"></script>
+<script src="builder.js?v=202612141314"></script>
+<script src="chat.js?v=202612141314"></script>
+<script src="nav.js?v=202612141314"></script>
+<script src="hero.js?v=202612141314"></script>
 </body>
 </html>

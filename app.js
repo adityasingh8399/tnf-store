@@ -42,8 +42,10 @@
     let list = filter === 'all' ? mixed : filter === 'budget' ? P.filter(p => !p.hidden && minPrice(p) <= 1500) : P.filter(p => !p.hidden && p.cats.includes(filter));
     const so = $('#sort').value;
     if (so) list.sort((a, b) => so === 'low' ? minPrice(a) - minPrice(b) : minPrice(b) - minPrice(a));
+    const q = ($('#q') && $('#q').value || '').trim().toLowerCase();
+    if (q) list = P.filter(p => !p.hidden && [p.name, p.sub, p.brand, p.cats.join(' '), p.desc, p.choices ? p.choices.list.join(' ') : ''].join(' ').toLowerCase().includes(q));
     const more = $('#more'), total = list.length;
-    if (filter === 'all' && !showAll && total > 8) { list = list.slice(0, 8); more.hidden = false; more.textContent = `View all ${total} pieces`; } else more.hidden = true;
+    if (!q && filter === 'all' && !showAll && total > 8) { list = list.slice(0, 8); more.hidden = false; more.textContent = `View all ${total} pieces`; } else more.hidden = true;
     grid.innerHTML = list.map((p, i) => `
       <article class="card" data-quick="${p.id}" style="animation-delay:${Math.min(i, 8) * 40}ms" tabindex="0" aria-label="${esc(p.name)}">
         <div class="card-img">
@@ -68,6 +70,10 @@
   }
   $$('.chip').forEach(c => c.addEventListener('click', () => setFilter(c.dataset.chip)));
   $('#sort').addEventListener('change', renderGrid);
+  if ($('#q')) $('#q').addEventListener('input', () => {
+    renderGrid();
+    if (!grid.children.length) grid.innerHTML = '<p class="noresults">No products match that search. Try <b>oud</b>, <b>abaya</b> or <b>gift</b>, or <a target="_blank" rel="noopener" href="' + waLink('Hi! I am looking for a product I could not find on your website.') + '">ask us on WhatsApp</a>.</p>';
+  });
   $('#more').addEventListener('click', () => { showAll = true; renderGrid(); });
   $$('[data-filter]').forEach(a => a.addEventListener('click', () => setFilter(a.dataset.filter)));
   renderGrid();
@@ -270,9 +276,9 @@
           <div class="row2">${field('name', 'Full name', 'text', 'autocomplete="name"')}${field('phone', 'Mobile number (WhatsApp)', 'tel', 'inputmode="numeric" maxlength="10" autocomplete="tel-national"', 'Enter a 10-digit mobile number')}</div>
           ${field('email', 'Email (for payment receipt)', 'email', 'autocomplete="email"', 'Enter a valid email')}
           <div class="field" data-f="address"><label for="f-address">House / flat, street, area</label><textarea id="f-address" name="address" rows="2" autocomplete="street-address">${esc(saved.address || '')}</textarea><div class="err">Required</div></div>
-          <div class="row3">${field('city', 'City', 'text', 'autocomplete="address-level2"')}
+          <div class="row3">${field('pin', 'Pincode', 'text', 'inputmode="numeric" maxlength="6" autocomplete="postal-code"', '6-digit pincode')}${field('city', 'City', 'text', 'autocomplete="address-level2"')}
             <div class="field" data-f="state"><label for="f-state">State</label><select id="f-state" name="state"><option value="">Select</option>${STATES.map(s => `<option ${saved.state === s ? 'selected' : ''}>${s}</option>`).join('')}</select><div class="err">Required</div></div>
-            ${field('pin', 'Pincode', 'text', 'inputmode="numeric" maxlength="6" autocomplete="postal-code"', '6-digit pincode')}</div>
+            </div>
           <div class="field"><label for="f-note">Note for us (optional)</label><input id="f-note" name="note" placeholder="Gift message, preferred hijab colours…"></div>
           <button class="btn btn-dark pay-btn" type="submit">Pay ${inr(t.total)} securely</button>
           ${S.razorpayKeyId ? '' : '<div class="demo"><b>Demo mode:</b> the payment gateway is not connected yet, so no money will be taken. Add the Razorpay key in config.js to go live.</div>'}
@@ -294,6 +300,22 @@
     open(co);
     $('form', co).addEventListener('submit', onPay);
     $$('input,textarea,select', co).forEach(i => i.addEventListener('input', () => i.closest('.field')?.classList.remove('bad')));
+    // Auto-fill city and state from the Indian pincode (India Post public data)
+    const pin = $('#f-pin', co);
+    pin.addEventListener('input', async () => {
+      const v = pin.value.replace(/[^0-9]/g, ''); pin.value = v;
+      if (!/^[1-9][0-9]{5}$/.test(v)) return;
+      try {
+        const r = await (await fetch('https://api.postalpincode.in/pincode/' + v)).json();
+        const po = r && r[0] && r[0].Status === 'Success' && r[0].PostOffice && r[0].PostOffice[0];
+        if (!po) return;
+        const city = $('#f-city', co), st = $('#f-state', co);
+        if (!city.value) city.value = po.District;
+        const opt = [...st.options].find(o => o.value.toLowerCase() === String(po.State).toLowerCase());
+        if (opt && !st.value) st.value = opt.value;
+        pin.closest('.field').querySelector('label').textContent = 'Pincode · ' + po.District + ', ' + po.State;
+      } catch (e) { /* offline or blocked: the customer types city and state */ }
+    });
   }
   function readForm(f) {
     const d = Object.fromEntries(new FormData(f).entries());
