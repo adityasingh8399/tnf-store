@@ -1,138 +1,129 @@
 /*
-  PRODUCT CATALOGUE
+  PRODUCT CATALOGUE — real products from @threadsnfragrances and @zayrahfragrances
   ⚠ ALL PRICES ARE PLACEHOLDERS — confirm every price with the client before going live.
   cats: perfumes | attars | bakhoor | abayas | hijabs | gifts
-  choices: one pick list (e.g. scent or colour) — does not change price
-  options: size / pack — each has its own price
-  sizes: garment sizes (abayas)
+  choices: pick list (scent / colour) — same price · options: size / pack with own price · sizes: abaya lengths
 */
 const ZAYRAH_SCENTS = ['Tobacco Rouge', 'Tygar', 'Leather Noir', 'Oud Al Shuyukh', 'Carpet of Madinah', 'Oud Sultani'];
+const ABAYA_SIZES = ['52"', '54"', '56"', '58"'];
 
 window.PRODUCTS = [
-  {
-    id: 'bon-voyage', pair: ['oud-attar','discovery-set'], brand: 'Zayrah', cats: ['perfumes'], badge: 'House signature',
-    name: 'Bon Voyage', sub: 'Eau de Parfum',
-    img: 'img/bonvoyage-divine.webp', img2: 'img/bonvoyage-boxes.webp',
-    desc: 'Zayrah’s signature — the bottle regulars ask for by name. Bold enough for an evening out, easy enough for every day.',
-    options: [{ label: '50 ml', price: 1299 }, { label: '100 ml', price: 1999 }]
-  },
-  {
-    id: 'divine-duo', pair: ['bon-voyage','oud-attar'], brand: 'Zayrah', cats: ['perfumes', 'attars'], badge: 'Layering duo',
+  /* ---------- Zayrah fragrances ---------- */
+  { id: 'bon-voyage', brand: 'Zayrah', cats: ['perfumes'], badge: 'House signature', pair: ['carpet-madinah', 'discovery-set'],
+    name: 'Bon Voyage', sub: 'Eau de Parfum · built to command attention',
+    img: 'img/p-bon-voyage.webp', img2: 'img/bonvoyage-boxes.webp',
+    desc: 'Zayrah’s signature and the bottle regulars ask for by name. Bold enough for an evening out, easy enough for every day.',
+    options: [{ label: '50 ml', price: 1299 }, { label: '100 ml', price: 1999 }] },
+  { id: 'carpet-madinah', brand: 'Zayrah', cats: ['attars'], badge: 'Most selling', pair: ['bon-voyage', 'mabkhara-gold'],
+    name: 'Carpet of Madinah', sub: 'Attar · our most-selling fragrance',
+    img: 'img/p-carpet-madinah.webp',
+    desc: 'Our most-selling attar — a fragrance that carries a feeling. Pure, alcohol-free perfume oil; one drop lasts the day.',
+    options: [{ label: '6 ml', price: 699 }, { label: '12 ml', price: 1199 }] },
+  { id: 'fresh-oud', brand: 'Zayrah', cats: ['attars'], badge: 'New', pair: ['oasis', 'bon-voyage'],
+    name: 'Fresh Oud', sub: 'Attar · fresh, earthy, magnetic',
+    img: 'img/p-fresh-oud.webp',
+    desc: 'A refreshing take on oud — fresh, earthy and magnetic. Alcohol-free attar oil in our gold-capped bottle.',
+    options: [{ label: '6 ml', price: 699 }, { label: '12 ml', price: 1199 }] },
+  { id: 'oasis', brand: 'Zayrah', cats: ['attars'], pair: ['fresh-oud', 'discovery-set'],
+    name: 'Oasis', sub: 'Attar · fresh aquatic',
+    img: 'img/p-oasis.webp',
+    desc: 'A little escape in every drop — a fresh, aromatic aquatic attar for warm days.',
+    options: [{ label: '6 ml', price: 699 }, { label: '12 ml', price: 1199 }] },
+  { id: 'zayrah-50', brand: 'Zayrah', cats: ['perfumes'], pair: ['carpet-madinah', 'mabkhara-gold'],
+    name: 'Zayrah Round 50 ml', sub: 'Eau de Parfum · choose your scent',
+    img: 'img/signature-50.webp', img2: 'img/signature-compare.webp',
+    desc: 'Our round glass flacon with the black sphere cap, filled with your pick from the studio’s most-loved blends.',
+    choices: { label: 'Scent', list: ZAYRAH_SCENTS }, options: [{ label: '50 ml', price: 1499 }] },
+  { id: 'divine-duo', brand: 'Zayrah', cats: ['perfumes'], badge: 'Layering duo', pair: ['oasis', 'bon-voyage'],
     name: 'Divine Layering Duo', sub: 'EDP + matching attar',
     img: 'img/divine-duo.webp',
     desc: 'Divine is crisp and aquatic. Wear the attar underneath and the spray on top for freshness that lasts into the night.',
-    options: [{ label: 'EDP + attar', price: 1599 }]
-  },
-  {
-    id: 'fire-ice', pair: ['oud-attar','discovery-set'], brand: 'Zayrah', cats: ['perfumes'],
-    name: 'Fire & Ice', sub: 'Eau de Parfum',
-    img: 'img/fire-ice.webp',
-    desc: 'Two moods from the Zayrah shelf: Fire runs warm and spicy, Ice runs cool and clean. Take one, or both.',
-    choices: { label: 'Scent', list: ['Fire', 'Ice'] },
-    options: [{ label: '50 ml', price: 1199 }, { label: 'Fire + Ice set', price: 2199 }]
-  },
-  {
-    id: 'zayrah-50', pair: ['oud-attar','mabkhara-gold'], brand: 'Zayrah', cats: ['perfumes'],
-    name: 'Zayrah Round 50 ml', sub: 'Choose your scent',
-    img: 'img/signature-50.webp', img2: 'img/signature-compare.webp',
-    desc: 'Our round glass flacon with the black sphere cap, filled with your pick from the studio’s most-loved blends.',
-    choices: { label: 'Scent', list: ZAYRAH_SCENTS },
-    options: [{ label: '50 ml', price: 1499 }]
-  },
-  {
-    id: 'zayrah-100', pair: ['oud-attar','bakhoor-emerald'], brand: 'Zayrah', cats: ['perfumes'],
-    name: 'Zayrah 100 ml', sub: 'Choose your scent',
-    img: 'img/extrait-100.webp',
-    desc: 'The full-size Zayrah bottle for the scent you already know you love.',
-    choices: { label: 'Scent', list: ZAYRAH_SCENTS },
-    options: [{ label: '100 ml', price: 2199 }]
-  },
-  {
-    id: 'discovery-set', pair: ['oud-attar','attar-gift-box'], brand: 'Zayrah', cats: ['perfumes', 'gifts'], badge: 'Best first order',
+    options: [{ label: 'EDP + attar', price: 1599 }] },
+  { id: 'discovery-set', brand: 'Zayrah', cats: ['perfumes', 'gifts'], badge: 'Best first order', pair: ['carpet-madinah', 'attar-gift-box'],
     name: 'Perfume Discovery Set', sub: 'Pack of 6 × 8 ml',
     img: 'img/discovery-open.webp', img2: 'img/discovery-box.webp',
-    desc: 'Six Zayrah perfumes in 8 ml sprays. Wear each for a day, then buy the full bottle of the one people compliment.',
-    options: [{ label: '6 × 8 ml', price: 1499 }]
-  },
-  {
-    id: 'oud-attar', pair: ['bon-voyage','mabkhara-gold'], brand: 'Zayrah', cats: ['attars'], badge: 'Alcohol-free',
-    name: 'Oud Attars', sub: 'Pure perfume oil',
-    img: 'img/attar-shelf.webp', img2: 'img/perfumer-pour.webp',
-    desc: 'Concentrated, alcohol-free attar oils. One drop on the wrist and behind the ears is enough.',
-    choices: { label: 'Attar', list: ['Dehnal Oud (AAA grade)', 'Oud Sultani', 'Oud Al Shuyukh', 'Carpet of Madinah'] },
-    options: [{ label: '3 ml', price: 499 }, { label: '6 ml', price: 899 }, { label: '12 ml', price: 1599 }]
-  },
-  {
-    id: 'crystal-attar', pair: ['bakhoor-emerald','hijab-box'], brand: 'Zayrah', cats: ['attars', 'gifts'],
-    name: 'Crystal Decanter Attar', sub: 'Gift-ready bottle',
-    img: 'img/attar-pour.webp', img2: 'img/attar-green.webp',
-    desc: 'Your chosen attar in a faceted crystal decanter that stays on the dresser long after the oil is gone.',
-    choices: { label: 'Attar', list: ['Dehnal Oud (AAA grade)', 'Oud Sultani', 'Carpet of Madinah'] },
-    options: [{ label: '12 ml', price: 1899 }]
-  },
-  {
-    id: 'attar-gift-box', pair: ['hijab-box','discovery-set'], brand: 'Zayrah', cats: ['attars', 'gifts'],
-    name: 'Attar Gift Box', sub: 'Crystal bottle in presentation box',
+    desc: 'Six Zayrah perfumes in 8 ml sprays. Wear each for a week, then buy the full bottle of the one people compliment.',
+    options: [{ label: '6 × 8 ml', price: 1499 }] },
+  { id: 'attar-gift-box', brand: 'Zayrah', cats: ['attars', 'gifts'], pair: ['hijab-hamper', 'discovery-set'],
+    name: 'Crystal Attar Gift Box', sub: 'Crystal bottle in presentation box',
     img: 'img/attar-giftbox.webp',
     desc: 'A crystal attar in the black Threads N Fragrances box. For Eid, nikah favours and corporate gifting — ask on WhatsApp for bulk prices.',
-    options: [{ label: 'Single box', price: 1799 }, { label: 'Set of 3', price: 4699 }]
-  },
-  {
-    id: 'bakhoor-emerald', pair: ['oud-attar','crystal-attar'], brand: 'Zayrah', cats: ['bakhoor', 'gifts'],
-    name: 'Emerald Calligraphy Burner', sub: 'With bakhoor',
-    img: 'img/bakhoor-emerald.webp',
-    desc: 'Hand-glazed emerald and gold burner with Arabic calligraphy, packed with a box of bakhoor to start.',
-    options: [{ label: 'Burner + bakhoor', price: 1899 }]
-  },
-  {
-    id: 'mabkhara-gold', pair: ['oud-attar','bakhoor-emerald'], brand: 'Zayrah', cats: ['bakhoor', 'gifts'],
+    options: [{ label: 'Single box', price: 1799 }, { label: 'Set of 3', price: 4699 }] },
+  { id: 'mabkhara-gold', brand: 'Zayrah', cats: ['bakhoor', 'gifts'], pair: ['carpet-madinah', 'bakhoor-emerald'],
     name: 'Gold Mabkhara', sub: 'Bakhoor burner',
     img: 'img/mabkhara-gold.webp', img2: 'img/mabkhara-hand.webp',
     desc: 'The tall gold mabkhara from our counter. Fill the house with oud smoke before guests arrive.',
-    options: [{ label: 'Burner', price: 1499 }, { label: 'Burner + bakhoor', price: 1799 }]
-  },
-  {
-    id: 'abaya-lace', pair: ['hijab-floral','oud-attar'], brand: 'Threads', cats: ['abayas'], badge: 'Dubai import',
-    name: 'Black Lace-Cuff Abaya', sub: 'Dubai nidha with lace panels',
-    img: 'img/abaya-lace.webp',
-    desc: 'Jet-black Dubai abaya with lace panels down the front and on the cuffs. Comes with a matching hijab.',
-    sizes: ['52"', '54"', '56"', '58"'],
-    options: [{ label: 'Abaya + hijab', price: 3999 }]
-  },
-  {
-    id: 'abaya-printed', pair: ['hijabs-printed','oud-attar'], brand: 'Threads', cats: ['abayas'],
-    name: 'Printed Open Abaya', sub: 'Everyday wear',
-    img: 'img/abaya-printed.webp',
-    desc: 'A light, open-front abaya with an all-over print. Throw it on over anything.',
-    sizes: ['52"', '54"', '56"', '58"'],
-    options: [{ label: 'Abaya', price: 2999 }]
-  },
-  {
-    id: 'hijab-floral', pair: ['abaya-lace','hijabs-printed'], brand: 'Threads', cats: ['hijabs'],
-    name: 'Floral Print Hijab', sub: 'Large, full-coverage drape',
-    img: 'img/hijab-floral.webp',
-    desc: 'Soft blush base with painted flowers. Generous size for full chest and shoulder coverage.',
-    options: [{ label: 'Single', price: 799 }, { label: 'With underscarf + pins', price: 999 }]
-  },
-  {
-    id: 'hijabs-printed', pair: ['hijab-floral','oud-attar'], brand: 'Threads', cats: ['hijabs'],
-    name: 'Printed Satin Hijabs', sub: 'Assorted prints',
-    img: 'img/hijabs-printed.webp', img2: 'img/customer-hijabs.webp',
-    desc: 'Animal, stripe and floral prints in a soft satin finish. We pick an assorted mix — tell us your colours on WhatsApp after paying.',
-    options: [{ label: 'Pack of 2', price: 1299 }, { label: 'Pack of 4', price: 2299 }]
-  },
-  {
-    id: 'hijab-box', pair: ['oud-attar','attar-gift-box'], brand: 'Threads', cats: ['hijabs', 'gifts'], badge: 'Most gifted',
-    name: 'Hijab Gift Box', sub: '3 shimmer hijabs',
-    img: 'img/hijab-box.webp',
-    desc: 'Three shimmer hijabs in the pink Threads N Fragrances keepsake box. Ready to hand over — no wrapping needed.',
-    options: [{ label: '3 hijabs', price: 1799 }, { label: '3 hijabs + attar', price: 2099 }]
-  },
-  {
-    id: 'hamper', pair: ['attar-gift-box','hijab-box'], brand: 'Threads', cats: ['gifts'],
-    name: 'Eid & Nikah Hamper', sub: 'Hijabs, attar and more',
-    img: 'img/hamper.webp',
-    desc: 'A tulle-wrapped tray put together in the studio. Tell us the occasion on WhatsApp after paying and we’ll build it around them.',
-    options: [{ label: 'Classic', price: 2499 }, { label: 'Grand', price: 3999 }]
-  }
+    options: [{ label: 'Burner', price: 1499 }, { label: 'Burner + bakhoor', price: 1799 }] },
+  { id: 'bakhoor-emerald', brand: 'Zayrah', cats: ['bakhoor', 'gifts'], pair: ['mabkhara-gold', 'carpet-madinah'],
+    name: 'Emerald Calligraphy Burner', sub: 'With bakhoor',
+    img: 'img/bakhoor-emerald.webp',
+    desc: 'Hand-glazed emerald and gold burner with Arabic calligraphy, packed with a box of bakhoor to start.',
+    options: [{ label: 'Burner + bakhoor', price: 1899 }] },
+
+  /* ---------- Threads modest wear ---------- */
+  { id: 'farasha-kaftan', brand: 'Threads', cats: ['abayas'], badge: 'Royal bottle green', pair: ['hijab-simple', 'carpet-madinah'],
+    name: 'Farasha Kaftan Abaya', sub: 'Royal bottle green · fluid satin',
+    img: 'img/p-farasha-kaftan.webp',
+    desc: 'The green Farasha that owns the room — royal bottle green in a fluid, flowing kaftan cut.',
+    sizes: ABAYA_SIZES, options: [{ label: 'Abaya', price: 3999 }] },
+  { id: 'teal-kaftan', brand: 'Threads', cats: ['abayas'], badge: 'Silk charmeuse', pair: ['hijab-marble', 'oasis'],
+    name: 'Teal Blue Luxury Kaftan', sub: 'Imported heavyweight silk charmeuse',
+    img: 'img/p-teal-kaftan.webp',
+    desc: 'A deep teal kaftan in imported heavyweight silk charmeuse — royal sheen, fluid fall, effortless elegance.',
+    sizes: ABAYA_SIZES, options: [{ label: 'Kaftan', price: 4499 }] },
+  { id: 'ombre-kaftan', brand: 'Threads', cats: ['abayas'], pair: ['hijab-breeze', 'fresh-oud'],
+    name: 'Ombre Kaftan Abaya', sub: 'Lilac to black · sequin detail',
+    img: 'img/p-ombre-kaftan.webp',
+    desc: 'Luxury that moves with you — a lilac-to-black ombre kaftan with scattered sequin detail.',
+    sizes: ABAYA_SIZES, options: [{ label: 'Abaya', price: 4299 }] },
+  { id: 'inner-shrug', brand: 'Threads', cats: ['abayas'], pair: ['hijab-simple', 'carpet-madinah'],
+    name: 'Inner Shrug Abaya', sub: 'Olive · royal thread embroidery',
+    img: 'img/p-inner-shrug.webp',
+    desc: 'Not just an abaya — an olive shrug abaya with royal thread embroidery at the front collar.',
+    sizes: ABAYA_SIZES, options: [{ label: 'Abaya + inner', price: 3799 }] },
+  { id: 'polka-shrug', brand: 'Threads', cats: ['abayas'], badge: 'Dubai’s viral look', pair: ['hijab-simple', 'bon-voyage'],
+    name: 'Polka Dot Shrug Abaya', sub: 'Lace-edged · full-length',
+    img: 'img/p-polka-shrug.webp',
+    desc: 'Dubai’s viral look, now in Prayagraj — a polka dot shrug abaya with lace edging over a black inner.',
+    sizes: ABAYA_SIZES, options: [{ label: 'Abaya + inner', price: 3499 }] },
+  { id: 'black-abaya', brand: 'Threads', cats: ['abayas'], pair: ['hijab-marble', 'carpet-madinah'],
+    name: 'Luxury Black Abaya', sub: 'Minimal hand embellishment',
+    img: 'img/p-black-abaya.webp',
+    desc: 'For all black lovers — a clean black abaya with minimal hand-embellished detail.',
+    sizes: ABAYA_SIZES, options: [{ label: 'Abaya', price: 3299 }] },
+  { id: 'maroon-abaya', brand: 'Threads', cats: ['abayas'], pair: ['hijab-simple', 'fresh-oud'],
+    name: 'Maroon Abaya', sub: 'Thread embroidery · inner shrug',
+    img: 'img/p-maroon-abaya.webp',
+    desc: 'Premium maroon abaya with white thread embroidery down the front and an inner shrug.',
+    sizes: ABAYA_SIZES, options: [{ label: 'Abaya + inner', price: 3699 }] },
+  { id: 'floral-abaya', brand: 'Threads', cats: ['abayas'], pair: ['hijab-marble', 'oasis'],
+    name: 'Floral Abaya', sub: 'Black & gold floral shrug',
+    img: 'img/p-floral-abaya.webp',
+    desc: 'An elegant black and golden floral shrug abaya with a pleated inner.',
+    sizes: ABAYA_SIZES, options: [{ label: 'Abaya + inner', price: 3699 }] },
+  { id: 'prayer-dress', brand: 'Threads', cats: ['abayas'], pair: ['hijab-simple', 'carpet-madinah'],
+    name: 'Prayer Dress', sub: 'Lightweight · breathable',
+    img: 'img/p-prayer-dress.webp',
+    desc: 'A prayer dress made for more than just prayer — lightweight, breathable and easy to slip on.',
+    options: [{ label: 'One size', price: 1499 }] },
+  { id: 'hijab-simple', brand: 'Threads', cats: ['hijabs'], pair: ['farasha-kaftan', 'carpet-madinah'],
+    name: 'Everyday Hijabs', sub: 'Simple · elegant · timeless',
+    img: 'img/p-hijab-simple.webp',
+    desc: 'Soft everyday hijabs in a range of shades. Tell us your colours on WhatsApp after paying.',
+    choices: { label: 'Shade', list: ['Navy', 'Rust', 'Blush', 'Ivory', 'Maroon'] }, options: [{ label: 'Single', price: 499 }, { label: 'Pack of 3', price: 1299 }] },
+  { id: 'hijab-marble', brand: 'Threads', cats: ['hijabs'], pair: ['black-abaya', 'oasis'],
+    name: 'Marble Print Hijabs', sub: 'Every shade tells a story',
+    img: 'img/p-hijab-marble.webp',
+    desc: 'Marble-print hijabs in earthy and teal tones — a little more character for every look.',
+    options: [{ label: 'Single', price: 599 }, { label: 'Pack of 3', price: 1599 }] },
+  { id: 'hijab-breeze', brand: 'Threads', cats: ['hijabs'], pair: ['ombre-kaftan', 'oasis'],
+    name: 'Cool Breeze Hijabs', sub: 'Light, airy weave',
+    img: 'img/p-hijab-breeze.webp',
+    desc: 'Light, airy hijabs in cool blues and greys — comfort in every wrap.',
+    options: [{ label: 'Single', price: 549 }, { label: 'Pack of 3', price: 1499 }] },
+  { id: 'hijab-hamper', brand: 'Threads', cats: ['hijabs', 'gifts'], badge: 'New launch', pair: ['attar-gift-box', 'carpet-madinah'],
+    name: 'Luxury Hijab Gift Hamper', sub: 'For weddings & special ones',
+    img: 'img/p-hijab-hamper.webp', img2: 'img/hijab-box.webp',
+    desc: 'Premium hijabs in a beautiful gift box — soft, lightweight and ready to hand over at weddings and special occasions.',
+    options: [{ label: '6 hijabs', price: 2499 }, { label: '6 hijabs + attar', price: 2999 }] }
 ];

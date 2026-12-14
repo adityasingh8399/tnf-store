@@ -40,65 +40,41 @@
 </header>
 
 <main>
-  <!-- 3D STORY -->
-  <section class="story" id="story" aria-label="Zayrah signature bottle">
-    <div class="story-stage">
-      <div class="story-bg" aria-hidden="true"></div>
-      <div class="bigword" aria-hidden="true">ZAYRAH</div>
-      <div class="smoke" aria-hidden="true"><i></i><i></i><i></i></div>
-      <canvas id="dust" aria-hidden="true"></canvas>
-      <div class="product" id="product3d">
-        <div class="product-move">
-          <div class="halo" aria-hidden="true"></div>
-          <div class="orbit" aria-hidden="true"></div>
-          <div class="fan" aria-hidden="true">
-            <img src="img/zayrah-50-cut.webp" alt="" style="--i:-2"><img src="img/zayrah-50-cut.webp" alt="" style="--i:-1"><img src="img/zayrah-50-cut.webp" alt="" style="--i:1"><img src="img/zayrah-50-cut.webp" alt="" style="--i:2">
-          </div>
-          <span class="orbit-dot" aria-hidden="true"></span>
-          <div class="bottle-wrap">
-            <img class="bottle" src="img/zayrah-50-cut.webp" alt="Zayrah 50 ml Eau de Parfum — round glass flacon with black sphere cap" fetchpriority="high">
-            <div class="shine" aria-hidden="true"></div>
-            <span class="hot h1"><i></i><b>Black sphere cap</b></span>
-            <span class="hot h2"><i></i><b>Gold collar</b></span>
-            <span class="hot h3"><i></i><b>Round glass flacon · 50 ml</b></span>
-          </div>
-          <img class="reflection" src="img/zayrah-50-cut.webp" alt="" aria-hidden="true">
-          <div class="floor" aria-hidden="true"></div>
+  <!-- HERO -->
+  <section class="hero2">
+    <div class="hero2-copy">
+      <p class="eyebrow">Prayagraj’s first luxury fragrance &amp; modest fashion studio</p>
+      <h1>Dubai abayas &amp; Zayrah perfumes, <em>delivered across India.</em></h1>
+      <p class="lede">Shop the same abayas, hijabs, attars and perfumes our Kareli studio is known for — paid securely online, packed by hand and shipped to your door.</p>
+      <div class="cta-row">
+        <a href="#shop" class="btn btn-gold" data-filter="perfumes">Shop fragrances</a>
+        <a href="#shop" class="btn btn-ghost" data-filter="abayas">Shop abayas</a>
+      </div>
+      <div class="hero2-trust">
+        <a class="gbadge" href="#" data-reviews target="_blank" rel="noopener">
+          <img src="img/pay/google.svg" alt="" width="22" height="22">
+          <span><b>4.8</b> <i class="stars">★★★★★</i><small>90 Google reviews</small></span>
+        </a>
+        <div class="paywrap"><small>Pay securely with</small>
+        <ul class="paylogos" aria-label="Accepted payment methods">
+          <li><img src="img/pay/upi.svg" alt="UPI" width="46" height="18"></li><li><img src="img/pay/gpay.svg" alt="Google Pay" width="20" height="20"></li><li><img src="img/pay/phonepe.svg" alt="PhonePe" width="20" height="20"></li><li><img src="img/pay/paytm.svg" alt="Paytm" width="20" height="20"></li><li><img src="img/pay/visa.svg" alt="Visa" width="26" height="26"></li><li><img src="img/pay/mastercard.svg" alt="Mastercard" width="22" height="22"></li><li><img src="img/pay/rupay.svg" alt="RuPay" width="56" height="18"></li><li class="nb"><img src="img/pay/netbanking.svg" alt="" width="16" height="16"><span>Net banking</span></li>
+        </ul>
         </div>
-      </div>
-
-      <div class="beat b0 on">
-        <p class="eyebrow">Kareli · Prayagraj</p>
-        <h1><span>The scent of oud,</span> <em>the grace of Dubai.</em></h1>
-        <p class="lede">Zayrah perfumes and pure attars blended at our counter, with Dubai abayas from the rails beside them. Now sent across India.</p>
-        <div class="cta-row">
-          <a href="#shop" class="btn btn-gold" data-filter="perfumes">Discover fragrance</a>
-          <a href="#shop" class="btn btn-ghost" data-filter="abayas">Shop abayas</a>
-        </div>
-        <a class="rating" href="#" data-reviews target="_blank" rel="noopener"><span class="stars">★★★★★</span>4.8 on Google · 90 reviews</a>
-      </div>
-
-      <div class="beat b1">
-        <p class="kicker">The signature flacon</p>
-        <h2>Blended by hand, <em>sealed&nbsp;in glass.</em></h2>
-        <p>Every Zayrah perfume is mixed at our counter in Kareli with IFRA-certified oils, then finished with the black sphere cap you'll see on our shelves.</p>
-        <dl class="mini-facts"><div><dt>500+</dt><dd>inspired fragrances</dd></div><div><dt>IFRA</dt><dd>certified oils</dd></div><div><dt>NEESH</dt><dd>official partner</dd></div></dl>
-        <a href="#shop" class="btn btn-gold" data-filter="perfumes">Shop perfumes</a>
-      </div>
-
-      <div class="beat b2">
-        <p class="kicker">New to Zayrah?</p>
-        <h2>Six scents. <em>Eight ml each.</em></h2>
-        <p>The Discovery Set lets you wear each perfume for a week before you choose a full bottle.</p>
-        <button class="btn btn-gold" data-quick="discovery-set">See the Discovery Set</button>
-      </div>
-
-      <div class="story-ui" aria-hidden="true">
-        <span class="scroll-hint">Scroll</span>
-        <div class="story-steps"><i class="on"></i><i></i><i></i></div>
       </div>
     </div>
+    <figure class="hero2-video">
+      <video id="storyReel" src="img/story-reel.mp4" poster="img/story-reel.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Our story — founders of Threads N Fragrances"></video>
+      <button class="sound" id="soundBtn" aria-label="Turn sound on">Tap for sound</button>
+      <figcaption><span>Our story</span> Meet the family behind Threads N Fragrances</figcaption>
+    </figure>
   </section>
+
+  <div class="trustbar">
+    <div><b>4.8★ on Google</b><span>90 verified reviews</span></div>
+    <div><b>100% secure payment</b><span>UPI, cards &amp; net banking via Razorpay</span></div>
+    <div><b>Dispatch in 1–2 days</b><span>Tracked delivery across India</span></div>
+    <div><b>Visit us anytime</b><span>GTB Nagar, Kareli, Prayagraj</span></div>
+  </div>
 
   <!-- HOUSES -->
   <section class="houses">
@@ -191,18 +167,20 @@
   </section>
 
   <!-- REVIEWS -->
-  <section class="reviews">
-    <div class="sec-head center">
-      <p class="kicker">What customers say</p>
-      <h2><span class="big">4.8</span> on Google from 90 reviews</h2>
-      <a href="#" data-reviews target="_blank" rel="noopener" class="link">Read them on Google →</a>
+  <section class="reviews" id="reviews">
+    <div class="sec-head">
+      <div><p class="kicker">Happy customers</p><h2>Real people, <em>real reviews</em></h2></div>
+      <a class="gsummary" href="#" data-reviews target="_blank" rel="noopener"><img src="img/pay/google.svg" alt="" width="28" height="28"><span><b>4.8</b> out of 5<small>Based on 90 Google reviews</small></span></a>
     </div>
-    <div class="quotes">
-      <figure><blockquote>“High quality fragrances and abayas with super friendly price.”</blockquote><figcaption>Google review</figcaption></figure>
-      <figure><blockquote>“I work in Delhi and whenever I visit home, I make sure to visit the store.”</blockquote><figcaption>Google review</figcaption></figure>
-      <figure><blockquote>“Huge collection and great experience.”</blockquote><figcaption>Google review</figcaption></figure>
-      <figure class="q-photo"><img src="img/review-haider.webp" alt="Customer Haider in the store" loading="lazy"><blockquote>“Their perfumes easily stay for 6–8 hours on skin and 12+ hours on clothes. Definitely recommend them.”</blockquote><figcaption>Haider, customer</figcaption></figure>
+    <div class="rv-row">
+      <a class="rv" href="https://www.instagram.com/zayrahfragrances/reel/De6X501zqdc/" target="_blank" rel="noopener"><img src="img/rv-adil.webp" alt="Happy customer Adil at the Zayrah studio" loading="lazy"><blockquote>“African Oud is now my signature fragrance. People notice me and this feels awesome.”</blockquote><cite>Adil</cite></a>
+      <a class="rv" href="https://www.instagram.com/zayrahfragrances/reel/DfEuiwpzhi5/" target="_blank" rel="noopener"><img src="img/rv-muzammil.webp" alt="Happy customer Muzammil at the Zayrah studio" loading="lazy"><blockquote>“Best in quality and variety. Single premium fragrance store in Allahabad.”</blockquote><cite>Muzammil</cite></a>
+      <a class="rv" href="https://www.instagram.com/threadsnfragrances/reel/DB_BYluv7I0/" target="_blank" rel="noopener"><img src="img/rv-haider.webp" alt="Happy customer Haider at the Zayrah studio" loading="lazy"><blockquote>“Their perfumes easily stay for 6–8 hours on skin and 12+ hours on clothes.”</blockquote><cite>Haider</cite></a>
+      <a class="rv" href="https://www.instagram.com/zayrahfragrances/reel/DgWyPmpzNZO/" target="_blank" rel="noopener"><img src="img/rv-ali-haider.webp" alt="Happy customer Ali Haider at the Zayrah studio" loading="lazy"><blockquote>“A decent 8 hours of lasting! Super impressive and must buy!”</blockquote><cite>Ali Haider</cite></a>
+      <a class="rv" href="https://www.instagram.com/zayrahfragrances/reel/DgEokjXBQju/" target="_blank" rel="noopener"><img src="img/rv-pranav.webp" alt="Happy customer Pranav from Dubai at the Zayrah studio" loading="lazy"><blockquote>“Products are top notch quality. Definitely try Zayrah!”</blockquote><cite>Pranav, Dubai</cite></a>
+      <a class="rv" href="https://www.instagram.com/zayrahfragrances/" target="_blank" rel="noopener"><img src="img/rv-mohsin.webp" alt="Happy customer at the Zayrah studio" loading="lazy"><blockquote>“Really nice attars. Tried their Breeze, Carpet of Madinah, Cigar Oud and many more.”</blockquote><cite>Customer review</cite></a>
     </div>
+    <p class="rv-note">Tap any review to watch the customer’s video on Instagram.</p>
   </section>
 
   <!-- HOW -->
@@ -216,9 +194,11 @@
       <li><b>03</b><h3>Confirm on WhatsApp</h3><p>You get an order number. One tap sends it to us, so we can check sizes or scents with you.</p></li>
       <li><b>04</b><h3>Dispatched with tracking</h3><p>Packed within <span data-dispatch></span> and delivered across India in <span data-delivery></span>.</p></li>
     </ol>
-    <div class="paybadges" aria-label="Accepted payments">
-      <span>UPI</span><span>GPay</span><span>PhonePe</span><span>Paytm</span><span>Visa</span><span>Mastercard</span><span>RuPay</span><span>Net banking</span>
-    </div>
+    <div class="pay-panel"><p>We accept</p>
+        <ul class="paylogos" aria-label="Accepted payment methods">
+          <li><img src="img/pay/upi.svg" alt="UPI" width="46" height="18"></li><li><img src="img/pay/gpay.svg" alt="Google Pay" width="20" height="20"></li><li><img src="img/pay/phonepe.svg" alt="PhonePe" width="20" height="20"></li><li><img src="img/pay/paytm.svg" alt="Paytm" width="20" height="20"></li><li><img src="img/pay/visa.svg" alt="Visa" width="26" height="26"></li><li><img src="img/pay/mastercard.svg" alt="Mastercard" width="22" height="22"></li><li><img src="img/pay/rupay.svg" alt="RuPay" width="56" height="18"></li><li class="nb"><img src="img/pay/netbanking.svg" alt="" width="16" height="16"><span>Net banking</span></li>
+        </ul>
+      <p class="secure-note">Payments are processed by Razorpay, a PCI-DSS compliant gateway. We never see your card or UPI PIN.</p></div>
   </section>
 
   <!-- VISIT -->
@@ -267,6 +247,9 @@
     <a data-ig-zayrah target="_blank" rel="noopener">Instagram · Zayrah Fragrances</a>
     <a data-wa target="_blank" rel="noopener">WhatsApp <span data-phone></span></a>
   </div>
+  <div class="foot-pay"><ul class="paylogos" aria-label="Accepted payment methods">
+          <li><img src="img/pay/upi.svg" alt="UPI" width="46" height="18"></li><li><img src="img/pay/gpay.svg" alt="Google Pay" width="20" height="20"></li><li><img src="img/pay/phonepe.svg" alt="PhonePe" width="20" height="20"></li><li><img src="img/pay/paytm.svg" alt="Paytm" width="20" height="20"></li><li><img src="img/pay/visa.svg" alt="Visa" width="26" height="26"></li><li><img src="img/pay/mastercard.svg" alt="Mastercard" width="22" height="22"></li><li><img src="img/pay/rupay.svg" alt="RuPay" width="56" height="18"></li><li class="nb"><img src="img/pay/netbanking.svg" alt="" width="16" height="16"><span>Net banking</span></li>
+        </ul></div>
   <p class="fine">© <span data-year></span> Threads N Fragrances. Payments are processed securely by Razorpay. We accept online payments only.</p>
 </footer>
 
@@ -299,6 +282,6 @@
 <script src="products.js"></script>
 <script src="app.js"></script>
 <script src="motion.js"></script>
-<script src="story.js"></script>
+<script src="hero.js"></script>
 </body>
 </html>

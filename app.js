@@ -7,6 +7,7 @@
   const byId = id => P.find(p => p.id === id);
   const waLink = text => `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(text)}`;
   const minPrice = p => Math.min(...p.options.map(o => o.price));
+  const PAYLOGOS = `<ul class="paylogos small">${[['upi','UPI'],['gpay','Google Pay'],['phonepe','PhonePe'],['paytm','Paytm'],['visa','Visa'],['mastercard','Mastercard'],['rupay','RuPay'],['netbanking','Net banking']].map(([f,a]) => `<li><img src="img/pay/${f}.svg" alt="${a}"></li>`).join('')}</ul>`;
 
   /* ---------- static bindings ---------- */
   $$('[data-free]').forEach(e => e.textContent = inr(S.freeShippingAbove));
@@ -37,7 +38,8 @@
   let filter = 'all', showAll = false;
   const grid = $('#grid');
   function renderGrid() {
-    let list = filter === 'all' ? P.slice() : filter === 'budget' ? P.filter(p => minPrice(p) <= 1500) : P.filter(p => p.cats.includes(filter));
+    const mixed = (() => { const z = P.filter(p => p.brand === 'Zayrah'), t = P.filter(p => p.brand !== 'Zayrah'), o = []; for (let i = 0; i < Math.max(z.length, t.length); i++) { if (z[i]) o.push(z[i]); if (t[i]) o.push(t[i]); } return o; })();
+    let list = filter === 'all' ? mixed : filter === 'budget' ? P.filter(p => minPrice(p) <= 1500) : P.filter(p => p.cats.includes(filter));
     const so = $('#sort').value;
     if (so) list.sort((a, b) => so === 'low' ? minPrice(a) - minPrice(b) : minPrice(b) - minPrice(a));
     const more = $('#more'), total = list.length;
@@ -234,7 +236,7 @@
       <div class="sum"><span>Delivery</span><span>${t.ship ? inr(t.ship) : 'Free'}</span></div>
       <div class="sum total"><span>Total</span><span>${inr(t.total)}</span></div>
       <button class="btn btn-dark" data-checkout>Checkout · pay online</button>
-      <div class="secure">UPI · Cards · Net banking — no cash on delivery</div>` : '';
+      <div class="secure">Secure online payment — no cash on delivery</div>${PAYLOGOS}` : '';
     $('#cartFoot').hidden = !cart.length;
   }
   function showCart() { drawCart(); open($('#cart')); }
@@ -272,6 +274,7 @@
           <div class="field"><label for="f-note">Note for us (optional)</label><input id="f-note" name="note" placeholder="Gift message, preferred hijab colours…"></div>
           <button class="btn btn-dark pay-btn" type="submit">Pay ${inr(t.total)} securely</button>
           ${S.razorpayKeyId ? '' : '<div class="demo"><b>Demo mode:</b> the payment gateway is not connected yet, so no money will be taken. Add the Razorpay key in config.js to go live.</div>'}
+          ${PAYLOGOS}
           <div class="secure">Payments processed by Razorpay · 256-bit encrypted</div>
         </form>
         <div class="co-sum">
