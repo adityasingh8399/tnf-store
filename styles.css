@@ -897,3 +897,12 @@ a.add-btn{display:flex;align-items:center;justify-content:center;text-decoration
 .gbadge2.light .g-avatars img,.gbadge2.light .g-avatars i{border-color:#fff}
 .gbadge2.light .g-logo{box-shadow:0 0 0 1px var(--line)}
 @media (max-width:820px){.reviews .gbadge2.light{width:100%}}
+
+/* studio film (Zayrah ad) — replaces the 3 photos, shown on desktop and phone */
+.studio-film{position:relative;margin:0;justify-self:center;width:min(100%,420px)}
+.studio-film video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:18px;background:#000;box-shadow:0 40px 90px -40px rgba(0,0,0,.9),0 0 0 1px rgba(226,194,125,.28)}
+.studio-film .sound{top:16px;right:16px}
+.studio-film figcaption{display:flex;gap:10px;align-items:baseline;justify-content:center;margin-top:16px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:rgba(239,230,214,.75)}
+.studio-film figcaption b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:18px;letter-spacing:0;color:var(--gold2)}
+@media (max-width:1024px){.studio-film{width:min(100%,400px);margin-top:8px}}
+@media (max-width:640px){.studio-film{width:min(100%,340px)}}
