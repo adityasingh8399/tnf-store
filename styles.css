@@ -498,8 +498,8 @@ section{padding-top:clamp(64px,8vw,130px);padding-bottom:clamp(64px,8vw,130px)}
 .hero2{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(32px,5vw,90px);align-items:center;background:var(--noir);color:var(--cream);padding:clamp(48px,6vw,96px) var(--pad) clamp(56px,6vw,96px);position:relative;overflow:hidden}
 .hero2::before{content:'';position:absolute;inset:0;background:radial-gradient(50% 70% at 80% 40%,rgba(176,128,60,.18),transparent 70%);pointer-events:none}
 .hero2-copy{position:relative;max-width:640px}
-.hero2 h1{font-size:clamp(40px,4.6vw,72px);margin-bottom:24px}
-.hero2 h1 em{color:var(--gold2)}
+.hero2 .h1{font-size:clamp(40px,4.6vw,72px);margin-bottom:24px}
+.hero2 .h1 em{color:var(--gold2)}
 .hero2 .lede{margin-bottom:34px;max-width:520px}
 .hero2-trust{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;margin-top:40px;padding-top:28px;border-top:1px solid var(--dline)}
 .gbadge{display:flex;align-items:center;gap:12px;background:#fff;color:var(--ink);padding:10px 16px;text-decoration:none;border-radius:6px}
@@ -559,7 +559,7 @@ section{padding-top:clamp(64px,8vw,130px);padding-bottom:clamp(64px,8vw,130px)}
 }
 @media (max-width:820px){
   .hero2{grid-template-columns:1fr;padding:36px 20px 48px}
-  .hero2 h1{font-size:clamp(32px,9vw,46px)}
+  .hero2 .h1{font-size:clamp(32px,9vw,46px)}
   .hero2-video{width:min(300px,82vw);order:2}
   .hero2-trust{gap:18px}
   .rv-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 calc(var(--pad) * -1);padding:4px var(--pad) 10px;scrollbar-width:none}
@@ -602,7 +602,7 @@ section{padding-top:clamp(64px,8vw,130px);padding-bottom:clamp(64px,8vw,130px)}
 /* hero: wider text column, steady headline */
 .hero2{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
 .hero2-copy{max-width:780px}
-.hero2 h1{font-size:clamp(38px,3.9vw,66px);line-height:1.08}
+.hero2 .h1{font-size:clamp(38px,3.9vw,66px);line-height:1.08}
 .hero2-video{width:min(360px,100%)}
 /* studio: balanced columns, two-line heading */
 .studio{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(36px,5vw,90px)}
@@ -616,12 +616,12 @@ section{padding-top:clamp(64px,8vw,130px);padding-bottom:clamp(64px,8vw,130px)}
 @media (max-width:820px){
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hero2{grid-template-columns:1fr}
-  .hero2 h1{font-size:clamp(32px,8.6vw,44px)}
+  .hero2 .h1{font-size:clamp(32px,8.6vw,44px)}
   .hero2 .eyebrow{font-size:10px;letter-spacing:.22em}
   .studio{grid-template-columns:1fr}
 }
 @media (max-width:820px) and (min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (min-width:821px){.hero2 h1 em{display:block}}
+@media (min-width:821px){.hero2 .h1 em{display:block}}
 
 /* =================== BESPOKE BUILDER =================== */
 .bespoke{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(36px,5vw,90px);align-items:start;background:var(--noir2);color:var(--cream);padding-left:var(--side);padding-right:var(--side)}
@@ -745,7 +745,7 @@ section{padding-top:clamp(64px,8vw,130px);padding-bottom:clamp(64px,8vw,130px)}
   /* tighter hero */
   .hero2{padding:28px 20px 40px;gap:28px}
   .hero2 .eyebrow{margin-bottom:14px}
-  .hero2 h1{margin-bottom:16px}
+  .hero2 .h1{margin-bottom:16px}
   .hero2 .lede{font-size:15px;line-height:1.6;margin-bottom:24px}
   .hero2-trust{margin-top:24px;padding-top:20px}
   .hero2-video{width:min(260px,72vw);border-radius:18px}
@@ -912,3 +912,25 @@ a.add-btn{display:flex;align-items:center;justify-content:center;text-decoration
 @media (max-width:640px){
   .sort{min-height:42px;padding:10px 4px}
 }
+
+/* ===== Bold scroll-site look for product pages (2026-12-19) ===== */
+body[data-product] .pdp-main,body[data-product] .pdp-main .related{background:var(--pc,#ffe27a);color:#16110e;transition:background .6s}
+body[data-product] .crumbs{background:transparent;border:0;color:#16110e;font-weight:700}
+body[data-product] .crumbs a,body[data-product] .crumbs b{color:#16110e}
+body[data-product] .pdp .pd-media{background:#fff;border:3px solid #16110e;border-radius:28px;box-shadow:10px 10px 0 #16110e}
+body[data-product] .pdp .pd-info h1{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(46px,5.2vw,86px);line-height:.92;letter-spacing:.005em;margin:12px 0 10px}
+body[data-product] .pdp .card-brand{display:inline-block;color:#16110e;border:2px solid #16110e;border-radius:40px;padding:6px 12px;font-weight:800}
+body[data-product] .pdp .card-sub{color:#16110e;font-weight:700;opacity:.8}
+body[data-product] .pdp .pd-price{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:clamp(34px,3vw,46px);letter-spacing:0}
+body[data-product] .pdp .pd-desc{color:#16110e;font-weight:600;font-size:17px;line-height:1.6}
+body[data-product] .opt-row button{border:2px solid #16110e;border-radius:40px;background:rgba(255,255,255,.55);color:#16110e;font-weight:700;padding:10px 18px}
+body[data-product] .opt-row button.on{background:#16110e;color:#fff;border-color:#16110e}
+body[data-product] .pdp .btn-dark{background:#16110e;color:#fff;border-radius:40px;border:3px solid #16110e;box-shadow:5px 5px 0 rgba(22,17,14,.35);font-weight:800}
+body[data-product] .pdp .btn-dark:hover{transform:translate(-2px,-2px)}
+body[data-product] .pdp .qty{border:2px solid #16110e;border-radius:40px;background:#fff}
+body[data-product] .pdp .perks div,body[data-product] .pdp .nudge,body[data-product] .pdp .pair,body[data-product] .pdp .ship-check,body[data-product] .pdp .pd-details details{background:rgba(255,255,255,.6);border:2px solid #16110e;border-radius:18px}
+body[data-product] .pdp-main .kicker,body[data-product] .related .kicker{color:#16110e;font-weight:800}
+body[data-product] .related h2{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(44px,5vw,80px);line-height:.95}
+body[data-product] .related h2 em{color:#16110e;font-style:italic}
+body[data-product] .related .card{background:#fff;border:3px solid #16110e;border-radius:24px;box-shadow:7px 7px 0 #16110e;overflow:hidden}
+@media (max-width:820px){body[data-product] .pdp .pd-media{border-radius:22px;box-shadow:6px 6px 0 #16110e;margin:0 4px}}

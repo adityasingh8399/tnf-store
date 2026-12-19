@@ -11,6 +11,9 @@ const tpl = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const inr = n => '₹' + Number(n).toLocaleString('en-IN');
+// pastel page colour per product, same family as the home page
+const TINTS = ['#ffc4d6', '#ffe27a', '#bfe6ff', '#cdf5a8', '#ffc999', '#ddc9ff', '#b6f5e2', '#ffb8ae'];
+const TINT = p => p.brand === 'Threads' ? ['#cfe9dc', '#f3d9e4', '#e8e0ff', '#ffe6c7'][PRODUCTS.filter(q => q.brand === 'Threads').indexOf(p) % 4] : TINTS[PRODUCTS.filter(q => q.brand === 'Zayrah').indexOf(p) % TINTS.length];
 const CAT = { perfumes: 'Perfumes', attars: 'Attars', bakhoor: 'Bakhoor', abayas: 'Abayas', hijabs: 'Hijabs', gifts: 'Gifts' };
 
 const headEnd = tpl.indexOf('</head>'), mainStart = tpl.indexOf('<main>'), mainEnd = tpl.indexOf('</main>') + '</main>'.length;
@@ -42,9 +45,10 @@ for (const p of PRODUCTS) {
     .replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(p.desc)}">`)
     .replace(/<meta property="og:image" content="[^"]*">/, `<meta property="og:image" content="${SITE + p.img}">\n<meta property="og:url" content="${url}">\n<meta property="og:type" content="product">\n<link rel="canonical" href="${url}">\n<link rel="preload" as="image" href="${p.img.replace(/^img\//, 'img/sm/')}">`)
     .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, `<script type="application/ld+json">${JSON.stringify(ld)}</script>`)
-    .replace('<meta charset="UTF-8">', '<meta charset="UTF-8">\n<base href="../../">');
+    .replace('<meta charset="UTF-8">', '<meta charset="UTF-8">\n<base href="../../">')
+    .replace(/<link rel="preload" as="image" href="img\/scents\/[^"]+"[^>]*>\n?/g, '');
   const top = bodyTop
-    .replace('<body>', `<body data-product="${p.id}">`)
+    .replace('<body>', `<body data-product="${p.id}" style="--pc:${TINT(p)}">`)
     .replace(/href="#shop" data-filter="(\w+)"/g, 'href="?cat=$1#shop" data-filter="$1"');
   const main = `<main class="pdp-main">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="./">Home</a><span>/</span><a href="?cat=${cat}#shop">${catName}</a><span>/</span><b>${esc(p.name)}</b></nav>
