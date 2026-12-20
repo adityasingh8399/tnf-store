@@ -45,8 +45,8 @@ img{display:block;max-width:100%}
 .hero .copy{position:absolute;left:var(--pad);top:50%;transform:translateY(-46%);z-index:2;width:min(620px,52vw);color:#fff}
 .hero .tag{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:800;letter-spacing:.24em;text-transform:uppercase}
 .hero .tag i{font-style:normal;opacity:.75}
-.hero .name{position:relative;height:clamp(170px,22vw,330px);margin:14px 0 10px}
-.hero .name h1{position:absolute;inset:0;font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:clamp(84px,11vw,172px);line-height:.88;text-transform:uppercase;letter-spacing:-.005em;font-style:italic;transform:skewX(-6deg) translateY(30px);opacity:0;transition:opacity .5s var(--ease),transform .7s var(--ease);text-shadow:0 6px 0 rgba(0,0,0,.08)}
+.hero .name{display:grid;margin:14px 0 18px}
+.hero .name h1{grid-area:1/1;margin:0;font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:clamp(84px,11vw,172px);line-height:.88;text-transform:uppercase;letter-spacing:-.005em;font-style:italic;transform:skewX(-6deg) translateY(30px);opacity:0;transition:opacity .5s var(--ease),transform .7s var(--ease);text-shadow:0 6px 0 rgba(0,0,0,.08)}
 .hero .name h1.on{opacity:1;transform:skewX(-6deg) translateY(0)}
 .hero .line{font-size:clamp(16px,1.3vw,19px);line-height:1.55;font-weight:600;max-width:420px;min-height:3.1em}
 .hero .buy{display:flex;align-items:center;gap:12px;margin-top:26px;flex-wrap:wrap}
@@ -72,8 +72,8 @@ img{display:block;max-width:100%}
   .hero .art img{height:100%;right:-8%}
   .hero .art:after{background:linear-gradient(0deg,var(--bg) 0%,transparent 30%)}
   .hero .copy{position:relative;left:auto;top:auto;transform:none;width:auto;padding:0 20px;margin-top:-30px}
-  .hero .name{height:clamp(112px,30vw,150px);margin:10px 0 6px}
-  .hero .name h1{font-size:clamp(58px,17vw,84px)}
+  .hero .name{margin:8px 0 12px}
+  .hero .name h1{font-size:clamp(50px,14.5vw,76px)}
   .sticker{right:auto;left:20px;top:96px;width:84px;font-size:13px}
   .picker{top:28svh;right:12px;gap:8px}.pill{width:42px;height:42px;font-size:10px}.picker .arr{display:none}
   .count{position:relative;left:auto;bottom:auto;padding:24px 20px 0}
